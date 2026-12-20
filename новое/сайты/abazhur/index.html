@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АБАЖУР — дизайнерские лампы и свет для дома</title>
+<meta name="description" content="АБАЖУР — концепт интернет-магазина дизайнерского света: подвесы, настольные лампы, торшеры, бра и ароматы для дома. Своё производство, доставка по России.">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23FFC93C'/><circle cx='16' cy='14' r='6' fill='%231B1A17'/><rect x='11' y='21' width='10' height='3' rx='1.5' fill='%231B1A17'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- Верхняя бегущая строка -->
+<div class="ticker ticker-top" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-grp">
+      <span>Бесплатная доставка от 6 000 ₽</span><i>✦</i>
+      <span>−10% на первый заказ по промокоду LIGHT10</span><i>✦</i>
+      <span>Возврат и обмен 14 дней</span><i>✦</i>
+      <span>Гарантия 2 года на всё</span><i>✦</i>
+    </div>
+    <div class="ticker-grp">
+      <span>Бесплатная доставка от 6 000 ₽</span><i>✦</i>
+      <span>−10% на первый заказ по промокоду LIGHT10</span><i>✦</i>
+      <span>Возврат и обмен 14 дней</span><i>✦</i>
+      <span>Гарантия 2 года на всё</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<!-- Шапка -->
+<header class="hdr" id="top">
+  <a class="logo" href="#top" aria-label="АБАЖУР — на главную">абажур<span>•</span></a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#catalog">Каталог</a>
+    <a href="#collections">Коллекции</a>
+    <a href="#about">О нас</a>
+    <a href="#footer">Контакты</a>
+  </nav>
+  <div class="hdr-tools">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="searchTop" type="search" placeholder="Найти свет…" aria-label="Поиск по каталогу" autocomplete="off">
+    </label>
+    <button class="cart-btn" id="cartBtn" aria-label="Открыть корзину">
+      <span class="cart-btn-t">Корзина</span>
+      <span class="cart-count" id="cartCount">0</span>
+      <span class="cart-sum" id="cartSum">0 ₽</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+  <!-- Мобильное меню -->
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <label class="search search-m">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="searchMob" type="search" placeholder="Найти свет…" aria-label="Поиск по каталогу" autocomplete="off">
+    </label>
+    <nav aria-label="Мобильная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#collections">Коллекции</a>
+      <a href="#about">О нас</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <div class="mnav-foot"><span>Промокод на первый заказ:</span><b>LIGHT10</b></div>
+  </div>
+</header>
+
+<main>
+  <!-- Герой -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="kicker rv">дизайнерский свет · собственное производство</p>
+      <h1 class="hero-h rv" style="transition-delay:.06s">Свет, который <em>хочется</em> оставить дома.</h1>
+      <p class="hero-lead rv" style="transition-delay:.12s">Лампы, торшеры и бра, которые собираем небольшими партиями вручную. Тёплый свет, честные материалы и формы, ради которых хочется включать их ещё раз.</p>
+      <div class="hero-cta rv" style="transition-delay:.18s">
+        <a class="btn btn-ink" href="#catalog">В каталог <span aria-hidden="true">↓</span></a>
+        <button class="btn btn-ghost" id="heroPick" type="button">Подобрать свет</button>
+      </div>
+      <ul class="hero-trust rv" style="transition-delay:.24s">
+        <li><b>12</b><span>предметов в витрине</span></li>
+        <li><b>2 года</b><span>гарантии</span></li>
+        <li><b>2–5 дней</b><span>доставка по России</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-stage rv" style="transition-delay:.1s">
+      <span class="hs-disc" aria-hidden="true"></span>
+      <svg class="hero-lamp" viewBox="0 0 520 600" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="hGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFF9E3" stop-opacity=".98"/>
+            <stop offset=".38" stop-color="#FFE9A8" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#FFC93C" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hPill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3E5CFF"/>
+            <stop offset="1" stop-color="#1B2FB8"/>
+          </linearGradient>
+          <linearGradient id="hCone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF3CF" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- световой конус -->
+        <polygon class="hero-cone" points="222,318 298,318 412,596 108,596" fill="url(#hCone)"/>
+        <!-- свечение -->
+        <circle class="hero-glow" cx="260" cy="330" r="176" fill="url(#hGlow)"/>
+        <g class="hero-lamp-g">
+          <line x1="260" y1="0" x2="260" y2="200" stroke="#1B1A17" stroke-width="5"/>
+          <rect x="234" y="8" width="52" height="16" rx="8" fill="#1B1A17"/>
+          <rect x="166" y="196" width="188" height="112" rx="56" fill="url(#hPill)"/>
+          <path d="M200 214c22-10 76-12 112 2" stroke="#B9C6FF" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+          <rect x="190" y="294" width="140" height="12" rx="6" fill="#FFE6A0"/>
+          <ellipse cx="260" cy="322" rx="48" ry="26" fill="#FFF6D6"/>
+        </g>
+      </svg>
+      <p class="hs-cap"><span>Подвес «Пилюля» · ручная сборка</span><b>6 900 ₽</b></p>
+    </div>
+  </section>
+
+  <!-- Лента-лента -->
+  <div class="ribbon-wrap" aria-hidden="true">
+    <div class="ribbon">
+      <div class="ticker-track slow">
+        <div class="ticker-grp">
+          <span>подвесы</span><i>●</i><span>настольные</span><i>●</i><span>торшеры</span><i>●</i><span>бра</span><i>●</i><span>ароматы для дома</span><i>●</i><span>свет как объект</span><i>●</i>
+        </div>
+        <div class="ticker-grp">
+          <span>подвесы</span><i>●</i><span>настольные</span><i>●</i><span>торшеры</span><i>●</i><span>бра</span><i>●</i><span>ароматы для дома</span><i>●</i><span>свет как объект</span><i>●</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Каталог -->
+  <section class="sec" id="catalog">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">витрина</p>
+        <h2 class="sec-h">Выбирайте <em>свой</em> свет</h2>
+      </div>
+      <p class="sec-note">Каждый предмет собираем вручную и проверяем свет перед отправкой. Наведите на карточку, чтобы рассмотреть, или откройте её целиком.</p>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по категориям">
+      <button class="chip active" data-cat="all">Все <span>12</span></button>
+      <button class="chip" data-cat="podves">Подвесы <span>3</span></button>
+      <button class="chip" data-cat="nastol">Настольные <span>2</span></button>
+      <button class="chip" data-cat="torsher">Торшеры <span>2</span></button>
+      <button class="chip" data-cat="bra">Бра <span>2</span></button>
+      <button class="chip" data-cat="decor">Декор <span>3</span></button>
+    </div>
+
+    <div class="catalog-bar">
+      <p class="result" id="resultCount" aria-live="polite">12 предметов</p>
+      <label class="sort"><span>Сортировка:</span>
+        <select id="sort" aria-label="Сортировка товаров">
+          <option value="pop">По популярности</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+          <option value="new">Сначала новинки</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <p class="empty-ic" aria-hidden="true">✦</p>
+      <h3>Такого света пока нет</h3>
+      <p>Попробуйте изменить запрос или сбросить фильтры — в витрине 12 предметов.</p>
+      <button class="btn btn-ink" id="resetFilters" type="button">Сбросить фильтры</button>
+    </div>
+  </section>
+
+  <!-- Коллекции -->
+  <section class="sec collections" id="collections">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">коллекции</p>
+        <h2 class="sec-h">Свет по <em>настроению</em></h2>
+      </div>
+    </div>
+    <div class="coll-grid">
+      <button class="coll coll-a" type="button" data-coll="podves">
+        <span class="coll-top"><span class="coll-num">01</span><span class="coll-go">Смотреть <i aria-hidden="true">→</i></span></span>
+        <span class="coll-art" data-art="p-pill" aria-hidden="true"></span>
+        <span class="coll-body"><b>Вечерний свет</b><span>Подвесы над столом и в спальне — тёплый круг, вокруг которого собирается дом.</span></span>
+      </button>
+      <button class="coll coll-b" type="button" data-coll="nastol">
+        <span class="coll-top"><span class="coll-num">02</span><span class="coll-go">Смотреть <i aria-hidden="true">→</i></span></span>
+        <span class="coll-art" data-art="p-mush" aria-hidden="true"></span>
+        <span class="coll-body"><b>Свет для стола</b><span>Настольные лампы для работы, чтения и неспешных завтраков.</span></span>
+      </button>
+      <button class="coll coll-c" type="button" data-coll="decor">
+        <span class="coll-top"><span class="coll-num">03</span><span class="coll-go">Смотреть <i aria-hidden="true">→</i></span></span>
+        <span class="coll-art" data-art="p-candle1" aria-hidden="true"></span>
+        <span class="coll-body"><b>Уютные мелочи</b><span>Свечи и диффузоры — свет, который можно зажечь спичкой.</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- О нас / преимущества -->
+  <section class="sec about" id="about">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">почему абажур</p>
+        <h2 class="sec-h">Красиво, честно, <em>надолго</em></h2>
+      </div>
+    </div>
+    <ul class="benefits">
+      <li class="rv"><span class="b-num">01</span><h3>Собираем вручную</h3><p>Небольшая мастерская в Москве: каждый плафон шлифуем и красим вручную, поэтому партии маленькие, а характер у ламп разный.</p></li>
+      <li class="rv" style="transition-delay:.06s"><span class="b-num">02</span><h3>Мягкий свет</h3><p>Матовые диффузоры и тёплые диоды 2700–3000K — глазам комфортно, а теням есть где спрятаться.</p></li>
+      <li class="rv" style="transition-delay:.12s"><span class="b-num">03</span><h3>Гарантия 2 года</h3><p>Если что-то пойдёт не так — починим или заменим. Провод, патрон и диммер подбираем ремонтопригодные.</p></li>
+      <li class="rv" style="transition-delay:.18s"><span class="b-num">04</span><h3>Примерка дома</h3><p>14 дней на возврат и обмен без лишних вопросов: свет должен жить в вашем интерьере, а не на картинке.</p></li>
+    </ul>
+  </section>
+
+  <!-- Цитата -->
+  <section class="quote-band">
+    <div class="quote-inner rv">
+      <p class="eyebrow light">манифест</p>
+      <blockquote>«Свет — это не про лампочку. Это про настроение, которое остаётся, когда выключаешь телефон».</blockquote>
+      <p class="quote-by">— команда АБАЖУР</p>
+      <svg class="quote-sun" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="40" fill="#FFC93C"/>
+        <g stroke="#FFE9A8" stroke-width="6" stroke-linecap="round">
+          <path d="M100 18v24"/><path d="M100 158v24"/><path d="M18 100h24"/><path d="M158 100h24"/>
+          <path d="M42 42l17 17"/><path d="M141 141l17 17"/><path d="M158 42l-17 17"/><path d="M59 141l-17 17"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<!-- Подвал -->
+<footer class="ftr" id="footer">
+  <div class="ftr-top">
+    <div class="sub">
+      <p class="eyebrow light">рассылка</p>
+      <h3>Письма о свете</h3>
+      <p>Раз в месяц — новинки, идеи для интерьера и промокоды. Без спама, отписаться можно в один клик.</p>
+      <form class="sub-form" id="subForm" novalidate>
+        <label class="sr-only" for="subEmail">Ваш email</label>
+        <input id="subEmail" type="email" placeholder="ваш@email.ru" autocomplete="email">
+        <button class="btn btn-sun" type="submit">Подписаться</button>
+      </form>
+      <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="ftr-cols">
+      <div>
+        <h4>Каталог</h4>
+        <button type="button" data-footcat="podves">Подвесы</button>
+        <button type="button" data-footcat="nastol">Настольные</button>
+        <button type="button" data-footcat="torsher">Торшеры</button>
+        <button type="button" data-footcat="bra">Бра</button>
+        <button type="button" data-footcat="decor">Декор</button>
+      </div>
+      <div>
+        <h4>Покупателям</h4>
+        <a href="#about">О мастерской</a>
+        <a href="#catalog">Доставка и оплата</a>
+        <a href="#footer">Возврат за 14 дней</a>
+        <a href="#footer">Гарантия 2 года</a>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <a href="mailto:hello@abazhur.example">hello@abazhur.example</a>
+        <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+        <p>Москва, шоурум на Нижней Сыромятнической, 10<br>ежедневно 11:00–21:00</p>
+      </div>
+    </div>
+  </div>
+  <div class="ftr-bottom">
+    <a class="logo ftr-logo" href="#top">абажур<span>•</span></a>
+    <p>© 2026 АБАЖУР. Концепт-магазин: бренд, товары, цены и контакты вымышлены. Демо-проект, оплата не проводится.</p>
+    <p class="pay">Картой · СБП · При получении</p>
+  </div>
+</footer>
+
+<!-- Затемнение -->
+<div class="scrim" id="scrim"></div>
+
+<!-- Корзина -->
+<aside class="drawer" id="cart" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="drawer-head">
+    <h3 id="cartTitle">Корзина <span id="cartTitleN">0</span></h3>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Закрыть корзину">×</button>
+  </div>
+  <div class="ship" id="ship">
+    <p id="shipText">До бесплатной доставки ещё 6 000 ₽</p>
+    <div class="ship-bar"><i id="shipFill"></i></div>
+  </div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span class="ce-ic" aria-hidden="true">☼</span>
+      <h4>В корзине пока темно</h4>
+      <p>Добавьте лампу или свечу — и здесь станет светлее.</p>
+      <button class="btn btn-ink" id="cartGoCatalog" type="button">Перейти в каталог</button>
+    </div>
+  </div>
+  <div class="drawer-foot" id="cartFoot">
+    <form class="promo" id="promoForm" novalidate>
+      <label class="sr-only" for="promoInput">Промокод</label>
+      <input id="promoInput" type="text" placeholder="Промокод" autocomplete="off">
+      <button type="submit">Применить</button>
+    </form>
+    <p class="promo-msg" id="promoMsg" role="status" aria-live="polite"></p>
+    <dl class="totals">
+      <div><dt>Товары</dt><dd id="tSub">0 ₽</dd></div>
+      <div id="tDiscRow" hidden><dt>Скидка <span id="tDiscName"></span></dt><dd id="tDisc">0 ₽</dd></div>
+      <div><dt>Доставка</dt><dd id="tShip">—</dd></div>
+      <div class="tot"><dt>Итого</dt><dd id="tTotal">0 ₽</dd></div>
+    </dl>
+    <button class="btn btn-ink btn-wide" id="toCheckout" type="button">Оформить заказ</button>
+    <p class="fine">Демо-магазин: заказ не отправляется и не оплачивается.</p>
+  </div>
+</aside>
+
+<!-- Карточка товара -->
+<div class="modal" id="pmodal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-card pm-card">
+    <button class="icon-btn modal-x" id="pmClose" type="button" aria-label="Закрыть карточку">×</button>
+    <div id="pmBody"></div>
+  </div>
+</div>
+
+<!-- Оформление заказа -->
+<div class="modal" id="checkout" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-card co-card">
+    <button class="icon-btn modal-x" id="coClose" type="button" aria-label="Закрыть оформление">×</button>
+    <div id="coMain">
+      <p class="eyebrow">шаг 2 из 2</p>
+      <h3 id="coTitle">Оформление заказа</h3>
+      <div class="co-summary" id="coSummary"></div>
+      <form id="coForm" novalidate>
+        <div class="fld">
+          <label for="coName">Имя и фамилия</label>
+          <input id="coName" type="text" autocomplete="name" placeholder="Анна Светлова">
+          <small class="err" id="coNameErr"></small>
+        </div>
+        <div class="fld-row">
+          <div class="fld">
+            <label for="coPhone">Телефон</label>
+            <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            <small class="err" id="coPhoneErr"></small>
+          </div>
+          <div class="fld">
+            <label for="coEmail">Email</label>
+            <input id="coEmail" type="email" autocomplete="email" placeholder="anna@mail.ru">
+            <small class="err" id="coEmailErr"></small>
+          </div>
+        </div>
+        <div class="fld-row">
+          <div class="fld">
+            <label for="coCity">Город</label>
+            <input id="coCity" type="text" autocomplete="address-level2" placeholder="Москва">
+            <small class="err" id="coCityErr"></small>
+          </div>
+          <div class="fld" id="coAddrFld">
+            <label for="coAddr">Адрес доставки</label>
+            <input id="coAddr" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира">
+            <small class="err" id="coAddrErr"></small>
+          </div>
+        </div>
+        <fieldset class="fld">
+          <legend>Способ получения</legend>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="coDelivery" value="courier" checked><span>Курьером</span></label>
+            <label class="radio"><input type="radio" name="coDelivery" value="pickup"><span>Самовывоз из шоурума</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fld">
+          <legend>Оплата</legend>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="coPay" value="card" checked><span>Картой онлайн</span></label>
+            <label class="radio"><input type="radio" name="coPay" value="cash"><span>При получении</span></label>
+          </div>
+        </fieldset>
+        <div class="fld">
+          <label for="coComment">Комментарий курьеру <span class="opt">— необязательно</span></label>
+          <textarea id="coComment" rows="2" placeholder="Домофон, этаж, удобное время"></textarea>
+        </div>
+        <label class="agree"><input type="checkbox" id="coAgree"><span>Согласен с условиями демо-заказа и обработкой данных</span></label>
+        <small class="err" id="coAgreeErr"></small>
+        <button class="btn btn-ink btn-wide co-submit" type="submit">Подтвердить заказ · <span id="coSubmitSum">0 ₽</span></button>
+        <p class="fine center">Это демо: деньги не списываются, заказ никуда не уходит.</p>
+      </form>
+    </div>
+    <div class="co-done" id="coDone" hidden>
+      <span class="done-ic" aria-hidden="true">✓</span>
+      <p class="eyebrow">заказ принят</p>
+      <h3>Спасибо! Свет уже в пути</h3>
+      <p class="done-num" id="doneNum">Заказ № AB-000000</p>
+      <div class="done-sum" id="doneSum"></div>
+      <p class="done-note" id="doneNote"></p>
+      <button class="btn btn-ink btn-wide" id="coFinish" type="button">Продолжить покупки</button>
+      <p class="fine center">Демо-режим: мы ничего не списали и никуда не отправили заказ.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

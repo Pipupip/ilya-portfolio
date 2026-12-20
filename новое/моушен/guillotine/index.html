@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>neon guillotine v2</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,FPS=30,DURATION=40.0;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const RED='#ff2b2b',RED2='#ff5a3c',WHITE='#f2f2f2',GREY='rgba(242,242,242,0.55)';
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
+const easeOut=t=>1-Math.pow(1-clamp(t),3);
+const easeIn=t=>Math.pow(clamp(t),2.2);
+const easeInOut=t=>{t=clamp(t);return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+// ---------- geometry helpers ----------
+function bez(p0,p1,p2,p3,n=24){const out=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;
+  out.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0], u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return out;}
+function arcPts(cx,cy,r,a0,a1,n=48){const out=[];for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n);out.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return out;}
+function ellPts(cx,cy,rx,ry,n=64){const out=[];for(let i=0;i<=n;i++){const a=(i/n)*Math.PI*2;out.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}return out;}
+function pathLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return L;}
+
+function drawPolyline(pts,prog,opt={}){
+  const {color=RED,w=4,glow=18,alpha=1,dash=null,cap='round'}=opt;
+  if(alpha<=0||prog<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap=cap;ctx.lineJoin='round';
+  ctx.shadowColor=glow>0?color:'transparent';ctx.shadowBlur=glow;
+  if(dash)ctx.setLineDash(dash);
+  const total=pathLen(pts);let rem=total*clamp(prog);
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length&&rem>0;i++){
+    const dx=pts[i][0]-pts[i-1][0],dy=pts[i][1]-pts[i-1][1],seg=Math.hypot(dx,dy);
+    if(seg<=rem){ctx.lineTo(pts[i][0],pts[i][1]);rem-=seg;}
+    else{const k=rem/seg;ctx.lineTo(pts[i-1][0]+dx*k,pts[i-1][1]+dy*k);rem=0;}
+  }
+  ctx.stroke();ctx.restore();
+}
+function drawArc(cx,cy,r,a0,a1,prog,opt={}){drawPolyline(arcPts(cx,cy,r,a0,a0+(a1-a0),Math.max(4,Math.ceil(48*Math.abs(prog)))),prog,opt);}
+function fillPoly(pts,color,alpha=1,glow=0){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;if(glow){ctx.shadowColor=color;ctx.shadowBlur=glow;}
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill();ctx.restore();}
+function fillCircle(x,y,r,color,alpha=1,glow=0){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;if(glow){ctx.shadowColor=color;ctx.shadowBlur=glow;}
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();}
+
+function text(str,x,y,opt={}){
+  const {size=48,color=WHITE,weight=700,alpha=1,align='center',spacing=0,glow=0,font='"Segoe UI", Arial, sans-serif',baseline='middle'}=opt;
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.font=`${weight} ${size}px ${font}`;
+  ctx.textAlign=align;ctx.textBaseline=baseline;if(glow){ctx.shadowColor=color;ctx.shadowBlur=glow;}
+  if(spacing){
+    const chars=[...str];const ws=chars.map(c=>ctx.measureText(c).width);
+    const total=ws.reduce((a,b)=>a+b,0)+spacing*(chars.length-1);
+    let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+    ctx.textAlign='left';chars.forEach((ch,i)=>{ctx.fillText(ch,cx,y);cx+=ws[i]+spacing;});
+  } else ctx.fillText(str,x,y);
+  ctx.restore();
+}
+function grid(alpha){
+  if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=WHITE;ctx.lineWidth=1;ctx.beginPath();
+  for(let x=90;x<W;x+=90){ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let y=90;y<H;y+=90){ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();ctx.restore();
+}
+function vignette(k=0.9){
+  const g=ctx.createRadialGradient(W/2,H*0.45,H*0.15,W/2,H*0.5,H*0.75);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.65,`rgba(0,0,0,${0.35*k})`);g.addColorStop(1,`rgba(0,0,0,${0.95*k})`);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function grain(frame,amount=0.06){
+  const rnd=mulberry32(frame*7919+13);ctx.save();ctx.globalAlpha=amount;
+  for(let i=0;i<1400;i++){const x=rnd()*W,y=rnd()*H;ctx.fillStyle=rnd()>0.5?'#fff':'#000';ctx.fillRect(x,y,2,2);}
+  ctx.restore();
+}
+function flash(a,color='#fff'){if(a<=0)return;ctx.save();ctx.globalAlpha=clamp(a);ctx.fillStyle=color;ctx.fillRect(0,0,W,H);ctx.restore();}
+function arrowHead(x,y,ang,size,color,alpha=1){
+  if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;
+  ctx.translate(x,y);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-size,size*0.5);ctx.lineTo(-size,-size*0.5);ctx.closePath();ctx.fill();ctx.restore();
+}
+function dimLine(x1,y1,x2,y2,prog,label,opt={}){
+  const {color=RED,size=34,alpha=1,side=1}=opt;
+  drawPolyline([[x1,y1],[x2,y2]],prog,{color,w:2,glow:8,alpha});
+  if(prog>0.95){
+    const ang=Math.atan2(y2-y1,x2-x1);
+    arrowHead(x1,y1,ang+Math.PI,14,color,alpha);arrowHead(x2,y2,ang,14,color,alpha);
+    if(label){
+      ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.font=`700 ${size}px "Segoe UI", Arial, sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=color;ctx.shadowBlur=14;
+      const dx=Math.cos(ang+Math.PI/2)*side*0, dy=0;
+      ctx.fillText(label,(x1+x2)/2+opt.lx||(x1+x2)/2, (y1+y2)/2+(opt.ly||0));
+      ctx.restore();
+    }
+  }
+}
+function caption(parts,t,t0,dur,opt={}){
+  const {y=1620,maxW=880,size=76,lineH=92,rise=26}=opt;
+  const local=t-t0;if(local<0||local>dur)return;
+  const inA=smooth(0,0.22,local),outA=1-smooth(dur-0.28,dur,local),a=inA*outA;if(a<=0)return;
+  const font=`900 ${size}px "Segoe UI", Arial, sans-serif`;
+  ctx.save();ctx.font=font;ctx.textBaseline='middle';ctx.textAlign='left';
+  const spaceW=ctx.measureText(' ').width;
+  const lines=[];let line=[];let wsum=0;
+  for(const p of parts){for(const word of p.t.split(' ')){
+    const ww=ctx.measureText(word).width;
+    if(wsum+ww>maxW&&line.length){lines.push(line);line=[];wsum=0;}
+    line.push({word,w:ww,c:p.c||WHITE});wsum+=ww+spaceW;
+  }}
+  if(line.length)lines.push(line);
+  const totalH=lines.length*lineH,y0=y-totalH/2+lineH/2;let idx=0;
+  lines.forEach((ln,li)=>{
+    const lw=ln.reduce((s,w)=>s+w.w,0)+spaceW*(ln.length-1);let x=W/2-lw/2;
+    const yy=y0+li*lineH+(1-inA)*rise;
+    ln.forEach(item=>{
+      const wa=clamp((local-0.08-idx*0.05)/0.16);
+      ctx.globalAlpha=a*wa;ctx.fillStyle=item.c;
+      ctx.shadowColor=item.c===RED?'rgba(255,40,40,0.85)':'rgba(0,0,0,0.95)';
+      ctx.shadowBlur=item.c===RED?20:12;
+      ctx.fillText(item.word,x,yy);x+=item.w+spaceW;idx++;
+    });
+  });
+  ctx.restore();
+}
+
+// ---------- guillotine line-art ----------
+function guillotine(prog,opt={}){
+  const {alpha=1,color=RED,ox=0,oy=0,scale=1,bladeY=0,glow=20}=opt;
+  ctx.save();ctx.translate(W/2+ox,H/2+oy);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
+  const a=alpha;
+  drawPolyline([[380,560],[380,1200]],smooth(0.00,0.24,prog),{color,w:7,alpha:a,glow});
+  drawPolyline([[700,560],[700,1200]],smooth(0.06,0.30,prog),{color,w:7,alpha:a,glow});
+  drawPolyline([[352,560],[728,560]],smooth(0.14,0.36,prog),{color,w:9,alpha:a,glow:glow+4});
+  drawPolyline([[470,560],[470,510],[610,510],[610,560]],smooth(0.24,0.42,prog),{color,w:4,alpha:a*0.9,glow:glow-6});
+  drawPolyline([[405,575],[405,1035]],smooth(0.30,0.46,prog),{color:WHITE,w:2,alpha:a*0.45,glow:0,dash:[12,14]});
+  drawPolyline([[675,575],[675,1035]],smooth(0.30,0.46,prog),{color:WHITE,w:2,alpha:a*0.45,glow:0,dash:[12,14]});
+  const bp=smooth(0.40,0.58,prog);
+  if(bp>0){
+    const y=600+bladeY;
+    drawPolyline([[398,y],[682,y],[682,y+120],[398,y+190],[398,y]],bp,{color,w:5,alpha:a,glow:glow+4});
+    drawPolyline([[398,y+190],[682,y+120]],bp,{color:WHITE,w:3,alpha:a*0.8,glow:14});
+    // decorative bevel
+    drawPolyline([[414,y+8],[668,y+8]],bp,{color:RED2,w:1.5,alpha:a*0.6,glow:6});
+  }
+  const lp=smooth(0.58,0.74,prog);
+  if(lp>0){
+    drawPolyline([[352,1040],[728,1040]],lp,{color,w:5,alpha:a,glow});
+    drawPolyline([[352,1112],[728,1112]],lp,{color,w:5,alpha:a,glow});
+    drawPolyline([[352,1040],[352,1112]],lp,{color,w:4,alpha:a,glow:glow-6});
+    drawPolyline([[728,1040],[728,1112]],lp,{color,w:4,alpha:a,glow:glow-6});
+    drawPolyline(arcPts(540,1040,46,Math.PI,2*Math.PI,24),lp,{color:WHITE,w:4,alpha:a*0.9,glow:12});
+  }
+  drawPolyline([[300,1128],[780,1128]],smooth(0.72,0.84,prog),{color,w:6,alpha:a,glow:glow-4});
+  drawPolyline([[300,1128],[300,1180]],smooth(0.72,0.84,prog),{color,w:4,alpha:a*0.8,glow:10});
+  drawPolyline([[780,1128],[780,1180]],smooth(0.72,0.84,prog),{color,w:4,alpha:a*0.8,glow:10});
+  const kp=smooth(0.82,1.0,prog);
+  drawPolyline([[800,1100],[930,1100],[930,1200],[800,1200],[800,1100]],kp,{color,w:4,alpha:a*0.9,glow:12});
+  drawPolyline([[800,1130],[930,1130]],kp,{color,w:2,alpha:a*0.4,glow:0,dash:[8,10]});
+  ctx.restore();
+}
+
+// ---------- detailed 18th-century figure (bust) ----------
+// All parts as polylines, drawn sequentially with a single progress value 0..1
+const FIG=[];
+(function buildFigure(){
+  const P=(pts,color=WHITE,w=4,glow=10,alpha=1)=>FIG.push({pts,color,w,glow,alpha});
+  const R=(pts,w=4,glow=18,alpha=1)=>P(pts,RED,w,glow,alpha);
+  // head outline (egg, narrow chin)
+  const head=[];
+  for(let i=0;i<=96;i++){
+    const a=(i/96)*Math.PI*2;
+    const s=Math.sin(a),c=Math.cos(a);
+    let x=540+c*116;
+    let y=705+s*172;
+    // narrow jaw
+    if(s>0){const k=smooth(0.1,1,s);x=540+c*116*(1-0.26*k);y=705+s*172;}
+    head.push([x,y]);
+  }
+  P(head,WHITE,4.5,14);
+  // hair: swept back with curls
+  P(bez([428,690],[402,600],[452,520],[540,505],20),WHITE,5,14);
+  P(bez([540,505],[628,520],[678,600],[652,690],20),WHITE,5,14);
+  P(bez([428,690],[420,640],[436,600],[458,580],10),WHITE,3,8,0.8);
+  // fringe curls across forehead
+  P(bez([452,600],[490,560],[560,558],[600,594],16),WHITE,4,12);
+  P(bez([468,586],[500,572],[530,574],[556,584],10),WHITE,2.5,8,0.8);
+  P(bez([620,612],[650,650],[656,690],[652,720],10),WHITE,3,8,0.8);
+  // sideburn curls
+  P(bez([430,700],[420,730],[424,760],[436,778],8),WHITE,3,8,0.85);
+  P(bez([650,700],[660,730],[656,760],[644,778],8),WHITE,3,8,0.85);
+  // ears
+  P(bez([424,700],[400,694],[396,740],[424,752],8),WHITE,3,10,0.9);
+  P(bez([656,700],[680,694],[684,740],[656,752],8),WHITE,3,10,0.9);
+  // eyebrows (furrowed)
+  P(bez([466,668],[488,652],[506,656],[520,668],8),WHITE,4.5,12);
+  P(bez([614,668],[592,652],[574,656],[560,668],8),WHITE,4.5,12);
+  // eyes: almonds
+  const eye=(cx)=>{
+    P(bez([cx-30,706],[cx-14,688],[cx+14,688],[cx+30,706],10),WHITE,3.2,10);
+    P(bez([cx-30,706],[cx-14,718],[cx+14,718],[cx+30,706],10),WHITE,3.2,10);
+    P(arcPts(cx,703,11,0,Math.PI*2,20),RED,2.6,14);
+    fillCircle(cx,703,4.5,RED,1,12);
+  };
+  eye(494);eye(586);
+  // nose
+  P([[540,676],[540,758]],WHITE,3.2,10,0.95);
+  P(bez([522,768],[530,776],[538,774],[540,762],6),WHITE,2.6,8,0.9);
+  P(bez([558,768],[550,776],[542,774],[540,762],6),WHITE,2.6,8,0.9);
+  // cheek shade
+  P(bez([470,760],[478,790],[492,808],[506,818],8),WHITE,2,6,0.55);
+  P(bez([610,760],[602,790],[588,808],[574,818],8),WHITE,2,6,0.55);
+  // mouth: tight line + lower lip
+  P(bez([504,812],[522,804],[558,804],[576,812],10),WHITE,3.6,10);
+  P(bez([512,816],[528,826],[552,826],[568,816],8),WHITE,2.4,8,0.8);
+  P(bez([520,836],[532,842],[548,842],[560,836],8),WHITE,2,6,0.5);
+  // red rim light along right side of head
+  R(bez([640,640],[668,700],[662,780],[628,838],16),3,16,0.85);
+  R(bez([636,560],[672,612],[682,676],[676,720],12),2.4,12,0.7);
+  // neck
+  P([[494,868],[486,962]],WHITE,3.6,10);
+  P([[586,868],[594,962]],WHITE,3.6,10);
+  // collar (cravat / stock)
+  P(bez([486,962],[510,986],[570,986],[594,962],12),WHITE,4,12);
+  P(bez([500,976],[520,1010],[540,1016],[560,1010],10),WHITE,3,8,0.9);
+  P(bez([560,1010],[580,1010],[590,990],[594,962],8),WHITE,2.5,8,0.8);
+  // shoulders / coat
+  P(bez([486,972],[400,990],[330,1010],[300,1080],16),WHITE,5,14);
+  P(bez([594,972],[680,990],[750,1010],[780,1080],16),WHITE,5,14);
+  P([[300,1080],[280,1260]],WHITE,5,12);
+  P([[780,1080],[800,1260]],WHITE,5,12);
+  // lapels
+  P(bez([480,986],[500,1060],[540,1120],[540,1180],14),WHITE,3.6,10);
+  P(bez([600,986],[580,1060],[540,1120],[540,1180],14),WHITE,3.6,10);
+  P(bez([470,1010],[452,1040],[448,1090],[462,1110],8),WHITE,2.4,8,0.75);
+  P(bez([610,1010],[628,1040],[632,1090],[618,1110],8),WHITE,2.4,8,0.75);
+  // buttons
+  [[540,1222],[540,1276],[540,1330]].forEach(([x,y])=>P(arcPts(x,y,9,0,Math.PI*2,14),WHITE,2.4,8,0.9));
+  // red coat trim on right shoulder
+  R(bez([640,1004],[700,1018],[750,1060],[770,1120],14),3,16,0.8);
+  R([[776,1120],[790,1240]],2.4,12,0.7);
+  // faint baseline
+  P([[240,1290],[840,1290]],WHITE,1.5,0,0.25);
+})();
+
+function drawFigure(prog,opt={}){
+  const {alpha=1,ox=0,oy=0,scale=1,tint=null}=opt;
+  if(prog<=0||alpha<=0)return;
+  const n=FIG.length;
+  ctx.save();ctx.translate(W/2+ox,H/2+oy);ctx.scale(scale,scale);ctx.translate(-W/2,-H/2);
+  for(let i=0;i<n;i++){
+    const local=clamp((prog*n-i)/1.25);
+    if(local<=0)break;
+    const part=FIG[i];
+    drawPolyline(part.pts,local,{color:tint||part.color,w:part.w,glow:part.glow,alpha:alpha*part.alpha});
+  }
+  ctx.restore();
+}
+
+// ---------- scenes ----------
+const S={t:0.05,whoosh:0.1,impact:0.2,tick:0.3,riser:0.4,boom:0.5,chime:0.6};
+function sceneTitle(t,d){
+  const p=t/d;
+  const g=ctx.createRadialGradient(540,1250,100,540,1250,1000);
+  g.addColorStop(0,'rgba(255,30,30,0.16)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  grid(0.045*smooth(0,0.4,p));
+  guillotine(smooth(0.05,0.85,p),{alpha:0.15,color:RED,scale:0.96,oy:300});
+  // ghost figure revealed only late, low and dim, so it never collides with the title
+  drawFigure(smooth(0.45,0.95,p),{alpha:0.11,scale:0.9,oy:330});
+  const a=smooth(0.02,0.22,p);
+  text('ИСТОРИЧЕСКАЯ РЕКОНСТРУКЦИЯ',540,300,{size:30,color:GREY,weight:600,alpha:a,spacing:6});
+  const ta=smooth(0.12,0.34,p);
+  const s=0.94+0.06*easeOut(smooth(0.12,0.6,p));
+  ctx.save();ctx.translate(540,470);ctx.scale(s,s);ctx.translate(-540,-470);
+  text('ГИЛЬОТИНА',540,470,{size:146,color:WHITE,weight:900,alpha:ta,spacing:4});
+  ctx.restore();
+  const lw=smooth(0.3,0.55,p)*420;
+  fillPoly([[540-lw/2,570],[540+lw/2,570],[540+lw/2,576],[540-lw/2,576]],RED,1,20);
+  text('1789 · ПАРИЖ',540,650,{size:44,color:RED,weight:700,alpha:smooth(0.4,0.62,p),spacing:3,glow:12});
+  const ca=smooth(0.2,0.5,p)*0.5;
+  [[70,70,1,1],[1010,70,-1,1],[70,1850,1,-1],[1010,1850,-1,-1]].forEach(([x,y,sx,sy])=>{
+    drawPolyline([[x,y+sy*46],[x,y],[x+sx*46,y]],ca,{color:WHITE,w:2,glow:0});
+  });
+}
+
+function sceneAnatomy(t,d){
+  const u=t,p=u/d;
+  guillotine(smooth(0.02,0.62,p),{alpha:1,color:RED,scale:0.92,oy:60});
+  const la=smooth(0.45,0.7,p);
+  text('СХЕМА · 1792',120,330,{size:28,color:GREY,weight:600,alpha:la,align:'left',spacing:4});
+  dimLine(770,700,770,1080,smooth(0.55,0.8,p),'',{color:RED,alpha:0.9});
+  text('2,3 М',800,890,{size:30,color:RED,weight:700,alpha:la,align:'left',glow:10});
+  dimLine(400,860,690,860,smooth(0.6,0.85,p),'',{color:WHITE,alpha:0.6});
+  text('0,9 М',545,905,{size:28,color:WHITE,weight:600,alpha:la*0.8,glow:0});
+  const ba=smooth(0.68,0.9,p);
+  text('40 КГ',880,700,{size:46,color:RED,weight:900,alpha:ba,align:'left',glow:16});
+  drawPolyline([[870,690],[790,690],[790,720]],ba*0.9,{color:RED,w:2,glow:6,alpha:0.7});
+  const luna=smooth(0.78,0.96,p);
+  text('ЛЮНЕТ',200,1030,{size:30,color:WHITE,weight:700,alpha:luna,align:'right',glow:0});
+  drawPolyline([[215,1030],[470,1035]],luna,{color:WHITE,w:1.5,glow:0,alpha:0.5});
+  text('89 ММ',880,1120,{size:30,color:RED,weight:700,alpha:luna,align:'left',glow:10});
+  caption([{t:'Устройство',c:WHITE},{t:'простое',c:RED},{t:'до жути.',c:WHITE}],u,0.5,d-0.6);
+}
+
+function sceneMechanism(t,d){
+  const u=t,p=u/d;
+  const dropStart=1.35,dropDur=0.4;
+  const dt=(u-dropStart)/dropDur;
+  const bladeY=dt<=0?0:easeIn(clamp(dt))*300;
+  ctx.save();ctx.translate(540,560);const z=1.0+0.06*smooth(0,0.4,p);ctx.scale(z,z);ctx.translate(-540,-560);
+  drawPolyline([[300,520],[780,520]],smooth(0,0.25,p),{color:RED,w:9,glow:22});
+  drawPolyline([[320,560],[760,560]],smooth(0.05,0.3,p),{color:RED,w:6,glow:16});
+  drawPolyline([[540,300],[540,470],[540,520]],smooth(0.1,0.35,p),{color:WHITE,w:3,glow:0,alpha:0.75,dash:[10,8]});
+  const pinP=smooth(0.25,0.5,p);
+  drawPolyline([[500,560],[580,560]],pinP,{color:WHITE,w:5,glow:10});
+  if(p>0.3){
+    const y=600+bladeY;
+    drawPolyline([[420,y],[660,y],[660,y+110],[420,y+170],[420,y]],smooth(0.3,0.55,p),{color:RED,w:5,glow:24});
+    drawPolyline([[420,y+170],[660,y+110]],smooth(0.3,0.55,p),{color:WHITE,w:3,glow:14,alpha:0.9});
+  }
+  ctx.restore();
+  drawPolyline([[420,1160],[420,1500]],smooth(0.4,0.6,p),{color:WHITE,w:2,alpha:0.25,glow:0,dash:[10,12]});
+  drawPolyline([[660,1160],[660,1500]],smooth(0.4,0.6,p),{color:WHITE,w:2,alpha:0.25,glow:0,dash:[10,12]});
+  const ca=smooth(0.45,0.6,p);
+  const ringP=dt<=0?0:clamp(dt);
+  drawArc(190,1180,86,-Math.PI/2,Math.PI*1.5,ringP,{color:RED,w:5,glow:18,alpha:ca});
+  drawArc(190,1180,86,-Math.PI/2,Math.PI*1.5,1,{color:WHITE,w:1,glow:0,alpha:ca*0.15});
+  text('0,4',190,1160,{size:64,color:RED,weight:900,alpha:ca,glow:18});
+  text('СЕК',190,1225,{size:24,color:WHITE,weight:700,alpha:ca*0.8,spacing:3});
+  if(u>dropStart+dropDur){
+    const k=clamp((u-dropStart-dropDur)/0.5),a=(1-k)*0.9;
+    for(let i=0;i<10;i++){
+      const ang=Math.PI*(0.1+0.8*(i/9)),r=lerp(60,220,k);
+      drawPolyline([[540+Math.cos(ang)*r*0.4,1290+Math.sin(ang)*r*0.4],[540+Math.cos(ang)*r,1290+Math.sin(ang)*r]],1,{color:RED,w:3,glow:16,alpha:a});
+    }
+  }
+  text('СПУСК',870,1000,{size:26,color:GREY,weight:600,alpha:smooth(0.5,0.7,p),align:'left',spacing:3});
+  drawPolyline([[860,1010],[800,1050]],smooth(0.55,0.75,p),{color:WHITE,w:1.5,alpha:0.4,glow:0});
+  caption([{t:'От',c:WHITE},{t:'спуска',c:WHITE},{t:'до',c:WHITE},{t:'удара',c:WHITE},{t:'—',c:WHITE},{t:'0,4',c:RED},{t:'секунды.',c:WHITE}],u,0.4,d-0.5);
+}
+
+function sceneBlade(t,d){
+  const u=t,p=u/d;
+  const prog=smooth(0.02,0.5,p);
+  const x1=140,y1=1500,x2=960,y2=640;
+  const ang=Math.atan2(y2-y1,x2-x1);
+  ctx.save();ctx.strokeStyle=RED;ctx.lineWidth=54;ctx.lineCap='round';ctx.shadowColor=RED;ctx.shadowBlur=40;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(lerp(x1,x2,prog),lerp(y1,y2,prog));ctx.stroke();
+  ctx.restore();
+  drawPolyline([[x1,y1-26],[x2,y2-26]],prog,{color:WHITE,w:3,alpha:0.9,glow:14});
+  // bevel lines
+  drawPolyline([[x1+10,y1+8],[x2-10,y2+8]],prog,{color:RED2,w:1.5,alpha:0.6,glow:8});
+  const ticks=smooth(0.3,0.7,p);
+  for(let i=0;i<=12;i++){
+    const k=i/12,px=lerp(x1,x2,k),py=lerp(y1,y2,k);
+    const nx=Math.cos(ang+Math.PI/2),ny=Math.sin(ang+Math.PI/2);
+    const len=i%3===0?46:26;
+    drawPolyline([[px+nx*40,py+ny*40],[px+nx*(40+len),py+ny*(40+len)]],ticks,{color:WHITE,w:2,alpha:0.35,glow:0});
+  }
+  const aa=smooth(0.45,0.8,p);
+  for(let i=0;i<3;i++){
+    const x=250+i*280;
+    drawPolyline([[x,300],[x,470]],aa,{color:RED,w:4,glow:14,alpha:0.9});
+    arrowHead(x,480,Math.PI/2,22,RED,aa*0.9);
+  }
+  text('40 КГ',160,700,{size:120,color:RED,weight:900,alpha:smooth(0.4,0.7,p),align:'left',glow:26});
+  text('СТАЛЬ · 45°',160,790,{size:34,color:WHITE,weight:600,alpha:smooth(0.5,0.8,p)*0.8,align:'left',spacing:4});
+  text('ПО НАПРАВЛЯЮЩИМ',160,860,{size:26,color:GREY,weight:600,alpha:smooth(0.6,0.9,p)*0.7,align:'left',spacing:5});
+  caption([{t:'Сорок',c:RED},{t:'килограммов',c:WHITE},{t:'идут',c:WHITE},{t:'вниз',c:WHITE},{t:'по',c:WHITE},{t:'направляющим.',c:WHITE}],u,0.35,d-0.5,{y:1690});
+}
+
+// ---------- scene 5: 21 января 1793 — Людовик XVI на эшафоте (без графики насилия) ----------
+function drawCrown(cx,cy,sc,prog,opt={}){
+  const {color=RED,alpha=1,rot=0}=opt;
+  if(prog<=0||alpha<=0)return;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.scale(sc,sc);
+  const p1=smooth(0,0.45,prog),p2=smooth(0.3,0.85,prog),p3=smooth(0.6,1,prog);
+  drawPolyline([[-66,0],[66,0]],p1,{color,w:8,glow:20,alpha});
+  drawPolyline([[-66,0],[-72,-20],[72,-20],[66,0]],p1,{color,w:5,glow:14,alpha});
+  drawPolyline([[-68,-20],[-60,-88],[-30,-46],[0,-112],[30,-46],[60,-88],[68,-20]],p2,{color,w:6,glow:20,alpha});
+  fillCircle(-60,-96,11,color,alpha*p3,18);
+  fillCircle(0,-122,13,color,alpha*p3,20);
+  fillCircle(60,-96,11,color,alpha*p3,18);
+  fillCircle(-30,-10,5,WHITE,alpha*p3*0.9,6);fillCircle(0,-10,6,WHITE,alpha*p3*0.9,6);fillCircle(30,-10,5,WHITE,alpha*p3*0.9,6);
+  ctx.restore();
+}
+function drawMedallion(cx,cy,r,prog,alpha){
+  if(prog<=0||alpha<=0)return;
+  const ring=smooth(0,0.45,prog), inner=smooth(0.1,0.6,prog), q=smooth(0.3,1,prog);
+  drawArc(cx,cy,r,-Math.PI*0.5,Math.PI*1.5,ring,{color:RED,w:5,glow:20,alpha});
+  drawArc(cx,cy,r-11,-Math.PI*0.5,Math.PI*1.5,inner,{color:WHITE,w:1.6,glow:0,alpha:alpha*0.35});
+  ctx.save();ctx.translate(cx,cy);ctx.scale(r/92,r/92);
+  // powdered wig (back + queue), red rim
+  drawPolyline(bez([-12,-58],[-48,-56],[-64,-22],[-52,10],14),q,{color:RED,w:4.5,glow:14,alpha});
+  drawPolyline(bez([-52,10],[-62,22],[-84,30],[-70,54],10),q,{color:RED,w:4.5,glow:14,alpha});
+  drawPolyline(bez([-44,-34],[-20,-60],[14,-60],[32,-44],14),q,{color:WHITE,w:3.4,glow:8,alpha});
+  // face profile (facing right)
+  drawPolyline(bez([32,-44],[34,-34],[30,-28],[34,-18],8),q,{color:WHITE,w:3.4,glow:8,alpha});
+  drawPolyline([[34,-18],[50,-4],[38,2],[40,12],[34,18],[36,28],[24,38],[6,40],[0,30]],q,{color:WHITE,w:3.4,glow:8,alpha});
+  drawPolyline(bez([-12,-58],[-26,-44],[-30,-10],[-20,18],12),q,{color:WHITE,w:2.6,glow:6,alpha:alpha*0.7});
+  // cravat + coat
+  drawPolyline([[0,30],[-6,50],[10,64],[34,66]],q,{color:WHITE,w:3.2,glow:8,alpha});
+  drawPolyline([[24,38],[34,56],[58,66],[70,60]],q,{color:RED,w:3.2,glow:12,alpha});
+  drawPolyline([[-20,18],[-30,44],[-22,66]],q,{color:WHITE,w:2.6,glow:0,alpha:alpha*0.5});
+  fillCircle(24,-26,4.2,RED,alpha*q,10);
+  ctx.restore();
+}
+function drawTimeDial(cx,cy,r,prog,alpha,u){
+  if(prog<=0||alpha<=0)return;
+  const ring=smooth(0,0.45,prog), p=smooth(0.25,0.75,prog);
+  drawArc(cx,cy,r,-Math.PI/2,Math.PI*1.5,ring,{color:WHITE,w:3,glow:8,alpha:alpha*0.85});
+  drawArc(cx,cy,r-9,-Math.PI/2,Math.PI*1.5,smooth(0.08,0.55,prog),{color:RED,w:2,glow:12,alpha:alpha*0.8});
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,l=i%3===0?15:8;drawPolyline([[cx+Math.cos(a)*(r-11),cy+Math.sin(a)*(r-11)],[cx+Math.cos(a)*(r-11-l),cy+Math.sin(a)*(r-11-l)]],p,{color:WHITE,w:i%3===0?4:2,glow:0,alpha:alpha*0.7});}
+  const ha=(10+22/60)/12*Math.PI*2-Math.PI/2, ma=22/60*Math.PI*2-Math.PI/2;
+  const sa=u*0.9-Math.PI/2;
+  drawPolyline([[cx,cy],[cx+Math.cos(ha)*r*0.46,cy+Math.sin(ha)*r*0.46]],p,{color:WHITE,w:6,glow:8,alpha});
+  drawPolyline([[cx,cy],[cx+Math.cos(ma)*r*0.70,cy+Math.sin(ma)*r*0.70]],p,{color:RED,w:4.5,glow:16,alpha});
+  drawPolyline([[cx,cy],[cx+Math.cos(sa)*r*0.78,cy+Math.sin(sa)*r*0.78]],p,{color:WHITE,w:1.6,glow:0,alpha:alpha*0.55});
+  fillCircle(cx,cy,5,RED,alpha*p,12);
+}
+function drawCrowd(u,alpha){
+  if(alpha<=0)return;
+  const rows=[{y:1246,s:0.78,n:11,off:8},{y:1330,s:1.0,n:9,off:52},{y:1440,s:1.28,n:6,off:70}];
+  rows.forEach((row,ri)=>{
+    for(let i=0;i<row.n;i++){
+      const rnd=mulberry32(3100+ri*131+i*17);
+      const x=row.off+i*(1080/row.n)+(rnd()-0.5)*46;
+      const s=row.s*(0.88+rnd()*0.26);
+      const sway=Math.sin(u*1.7+ri*1.3+i*0.9)*(5+ri*3)*s;
+      const y=row.y+(rnd()-0.5)*18+Math.abs(Math.sin(u*1.2+i*1.1+ri))*4;
+      const a=alpha*(0.34+ri*0.14);
+      const col=rnd()>0.45?RED:WHITE;
+      ctx.save();ctx.translate(x+sway,y);ctx.scale(s,s);
+      drawArc(0,0,22,-Math.PI*0.5,Math.PI*1.5,smooth(0,0.4,clamp(u/1.2)),{color:col,w:3,glow:10,alpha:a});
+      const hat=Math.floor(rnd()*4);
+      if(hat===0){
+        drawPolyline(bez([-46,-8],[-24,-34],[24,-34],[46,-8],12),1,{color:col,w:3,glow:10,alpha:a});
+        drawPolyline([[-46,-8],[0,-14],[46,-8]],1,{color:col,w:2.4,glow:6,alpha:a*0.8});
+      } else if(hat===1){
+        drawPolyline(bez([-22,-14],[-14,-34],[2,-46],[14,-30],10),1,{color:col,w:3,glow:10,alpha:a});
+        drawPolyline([[14,-30],[24,-14]],1,{color:col,w:3,glow:10,alpha:a});
+      } else if(hat===2){
+        drawPolyline([[-42,-12],[42,-12]],1,{color:col,w:4,glow:10,alpha:a});
+        drawArc(0,-12,20,Math.PI,2*Math.PI,1,{color:col,w:3,glow:10,alpha:a});
+      } else {
+        drawPolyline(bez([-24,-4],[-20,-26],[20,-26],[24,-4],10),1,{color:col,w:2.6,glow:8,alpha:a*0.8});
+      }
+      drawPolyline(bez([-50,58],[-46,32],[-26,24],[-16,22],10),1,{color:col,w:2.8,glow:8,alpha:a*0.8});
+      drawPolyline(bez([50,58],[46,32],[26,24],[16,22],10),1,{color:col,w:2.8,glow:8,alpha:a*0.8});
+      if(rnd()<0.42){
+        const dir=rnd()>0.5?1:-1;
+        const hx=dir*(52+rnd()*10), hy=22-rnd()*8, top=hy-46-rnd()*60;
+        drawPolyline([[dir*44,50],[hx,hy],[hx+dir*10,top]],1,{color:col,w:3,glow:8,alpha:a*0.9});
+        arrowHead(hx+dir*10,top,Math.atan2(-1,dir*0.16),16,col,a*0.9);
+        drawPolyline([[dir*44,50],[dir*62,28],[dir*72,10]],1,{color:col,w:3,glow:6,alpha:a*0.8});
+      }
+      ctx.restore();
+    }
+  });
+}
+function sceneLouis(t,d){
+  const u=t;
+  const p=smooth(0.3,1.9,u);
+  const tens=smooth(2.0,5.55,u);
+  const fallStart=5.55, flashT=6.05;
+  const falling=u>fallStart;
+  const fallK=clamp((u-fallStart)/0.5);
+  const g=ctx.createRadialGradient(540,1180,60,540,1180,980);
+  g.addColorStop(0,`rgba(255,36,30,${0.10+0.14*tens+0.035*Math.sin(u*13)*tens})`);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  grid(0.03*smooth(0,0.5,u));
+  const post=u>flashT;
+  const preA=post?0:1-smooth(flashT-0.02,flashT+0.4,u);
+  text('ПЛОЩАДЬ РЕВОЛЮЦИИ · ПАРИЖ',540,300,{size:26,color:GREY,weight:600,alpha:smooth(0.15,0.5,u)*preA,spacing:6});
+  ctx.save();ctx.translate(540,396);const ts=0.92+0.08*easeOut(smooth(0.2,0.8,u));ctx.scale(ts,ts);ctx.translate(-540,-396);
+  text('ЛЮДОВИК XVI',540,396,{size:112,color:WHITE,weight:900,alpha:smooth(0.22,0.6,u)*preA,spacing:4});
+  ctx.restore();
+  const lw=smooth(0.45,0.72,u)*330*preA;
+  if(lw>0)fillPoly([[540-lw/2,466],[540+lw/2,466],[540+lw/2,471],[540-lw/2,471]],RED,1,16);
+  text('21 ЯНВАРЯ 1793',540,520,{size:38,color:RED,weight:700,alpha:smooth(0.5,0.8,u)*preA,spacing:5,glow:12});
+  if(preA>0){
+    const sa=preA;
+    drawPolyline([[150,1128],[930,1128]],smooth(0.3,0.7,u),{color:RED,w:6,glow:18,alpha:sa});
+    drawPolyline([[190,1128],[190,1188],[890,1188],[890,1128]],smooth(0.4,0.8,u),{color:RED,w:4,glow:10,alpha:sa*0.85});
+    for(let i=0;i<9;i++){const x=214+i*78;drawPolyline([[x,1132],[x,1184]],smooth(0.5+i*0.03,0.85+i*0.02,u),{color:WHITE,w:1.6,glow:0,alpha:sa*0.28});}
+    for(let i=0;i<4;i++){const sx=890+i*30,sy=1128+i*15;drawPolyline([[sx,sy],[sx+34,sy],[sx+34,sy+15],[sx,sy+15]],smooth(0.55+i*0.06,0.85+i*0.04,u),{color:WHITE,w:2.2,glow:4,alpha:sa*0.45});}
+    const shiver=falling?0:Math.sin(u*42)*2.4*tens;
+    const drop=easeIn(fallK)*250;
+    guillotine(p,{alpha:1,color:RED,scale:0.62,oy:-20,bladeY:falling?drop:shiver});
+    if(falling){
+      // bright edge + speed streaks riding the actual blade outline down the guides
+      const wy=940+(600+drop-960)*0.62;
+      drawPolyline([[460,wy+18],[622,wy+18]],1,{color:WHITE,w:3,glow:18,alpha:0.95});
+      const st=clamp(fallK*1.3);
+      for(let i=0;i<5;i++)drawPolyline([[446+i*40,wy-20-64*st],[446+i*40,wy-20-16*st]],1,{color:WHITE,w:1.6,glow:0,alpha:0.28*st});
+    }
+    drawMedallion(180,782,78,smooth(1.3,2.1,u),sa);
+    text('1754 — 1793',180,894,{size:24,color:GREY,weight:600,alpha:smooth(1.9,2.4,u)*sa,spacing:2});
+    drawTimeDial(902,782,70,smooth(1.7,2.4,u),sa,u);
+    text('10:22',902,892,{size:34,color:RED,weight:900,alpha:smooth(2.1,2.5,u)*sa,glow:14});
+    text('УТРА',902,926,{size:18,color:GREY,weight:700,alpha:smooth(2.2,2.6,u)*sa,spacing:4});
+    drawCrowd(u,preA*smooth(0.25,1.2,u));
+  }
+  if(post){
+    const k=clamp((u-flashT)/0.55);
+    flash((1-k)*0.92,'#ffffff');
+    if(k<0.66) flash((0.66-k)*0.5,'#ff2b2b');
+    const ka=smooth(flashT+0.2,flashT+0.7,u);
+    const lw2=ka*620;
+    if(lw2>0)fillPoly([[540-lw2/2,1123],[540+lw2/2,1123],[540+lw2/2,1132],[540-lw2/2,1132]],RED,0.9,22);
+    text('ПЛОЩАДЬ РЕВОЛЮЦИИ · ПАРИЖ',540,300,{size:26,color:GREY,weight:600,alpha:ka*0.5,spacing:6});
+  }
+  caption([{t:'Людовик',c:RED},{t:'XVI',c:RED},{t:'взошёл',c:WHITE},{t:'на',c:WHITE},{t:'эшафот.',c:WHITE}],u,0.6,3.7,{y:1620});
+  caption([{t:'Барабаны',c:WHITE},{t:'смолкли.',c:RED}],u,5.68,d-5.72,{y:1620});
+}
+
+// scene 6: detailed figure + falling blade + flash
+function sceneFigure(t,d){
+  const u=t;
+  const fp=smooth(0.15,2.55,u);
+  const falling=u>3.75;
+  const fallK=clamp((u-3.75)/0.7);
+  const flashT=4.45;
+  const g=ctx.createRadialGradient(540,860,80,540,860,780);
+  g.addColorStop(0,'rgba(255,40,40,0.10)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(u<flashT){
+    drawFigure(fp,{alpha:1,scale:0.98,oy:30});
+    drawCrown(540,548,0.66,smooth(2.0,2.85,u),{color:RED,alpha:0.96,rot:-0.05});
+    if(u>3.0){
+      const k=smooth(3.0,flashT,u);
+      const gg=ctx.createRadialGradient(540,900,60,540,900,760);
+      gg.addColorStop(0,`rgba(255,30,30,${0.22*k})`);gg.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
+    }
+    if(falling){
+      const y=lerp(340,700,easeIn(fallK));
+      drawPolyline([[150,y],[930,y]],1,{color:RED,w:10,glow:34,alpha:0.95});
+      drawPolyline([[150,y-10],[930,y-10]],1,{color:WHITE,w:3,glow:16,alpha:0.9});
+    }
+  } else {
+    const k=smooth(flashT+0.25,flashT+1.0,u);
+    drawPolyline([[240,905],[840,905]],k,{color:RED,w:4,glow:26,alpha:0.9});
+  }
+  if(u>flashT){
+    const k=clamp((u-flashT)/0.55);
+    flash((1-k)*0.92,'#ffffff');
+    if(k<0.66) flash((0.66-k)*0.5,'#ff2b2b');
+  }
+  text('ЛЮДОВИК XVI · 1754–1793',540,176,{size:30,color:GREY,weight:600,alpha:smooth(0.1,0.4,u),spacing:5});
+  text('ПОСЛЕДНИЙ КОРОЛЬ СТАРОГО ПОРЯДКА',540,224,{size:21,color:GREY,weight:500,alpha:smooth(0.2,0.5,u)*0.7,spacing:4});
+  caption([{t:'Один',c:RED},{t:'удар.',c:WHITE},{t:'Без',c:WHITE},{t:'импровизации.',c:WHITE}],u,0.7,d-0.7);
+}
+
+function sceneOutro(t,d){
+  const u=t;
+  const g=ctx.createRadialGradient(540,900,80,540,900,820);
+  g.addColorStop(0,`rgba(255,30,30,${0.18*(1-0.4*smooth(4.0,4.6,u))})`);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // phase A: 1977
+  const aA=1-smooth(3.95,4.5,u);
+  if(aA>0){
+    text('ПОСЛЕДНЯЯ КАЗНЬ',540,700,{size:34,color:WHITE,weight:600,alpha:aA*smooth(0.05,0.35,u),spacing:8});
+    const s=0.92+0.08*easeOut(smooth(0.1,0.8,u));
+    ctx.save();ctx.translate(540,900);ctx.scale(s,s);ctx.translate(-540,-900);
+    text('1977',540,900,{size:280,color:RED,weight:900,alpha:aA*smooth(0.1,0.45,u),glow:34,spacing:2});
+    ctx.restore();
+    text('ФРАНЦИЯ',540,1086,{size:48,color:WHITE,weight:700,alpha:aA*smooth(0.3,0.6,u),spacing:12});
+    const lw=smooth(0.4,0.75,u)*520;
+    if(lw>0)fillPoly([[540-lw/2,1184],[540+lw/2,1184],[540+lw/2,1187],[540-lw/2,1187]],WHITE,0.35*aA);
+    text('10 сентября 1977 · Марсель',540,1252,{size:26,color:GREY,weight:500,alpha:aA*smooth(0.55,0.85,u),spacing:2});
+  }
+  // phase B: timeline 1789 — 1793 — 1977
+  if(u>4.25){
+    const v=u-4.25, d2=d-4.25;
+    const aIn=smooth(0,0.45,v), aOut=1-smooth(d2-0.5,d2,v);
+    const a=aIn*aOut;
+    text('ХРОНОЛОГИЯ',540,640,{size:26,color:GREY,weight:600,alpha:a,spacing:8});
+    const ty=840, x0=200, x1=880;
+    drawPolyline([[x0,ty],[x1,ty]],1,{color:WHITE,w:2,glow:0,alpha:a*0.45*easeOut(clamp(v/0.6))});
+    const nodes=[{x:240,y:'1789',c:WHITE,sub:'РЕВОЛЮЦИЯ',v:0.35},{x:520,y:'1793',c:RED,sub:'ЛЮДОВИК XVI',v:0.75},{x:820,y:'1977',c:WHITE,sub:'ПОСЛЕДНЯЯ КАЗНЬ',v:1.15}];
+    nodes.forEach((n,i)=>{
+      const k=smooth(n.v,n.v+0.3,v);
+      if(k<=0)return;
+      fillCircle(n.x,ty,11,n.c===RED?RED:WHITE,a*k,14);
+      fillCircle(n.x,ty,5,'#000',a*k,0);
+      ctx.save();ctx.translate(n.x,ty-72);const sc=0.9+0.1*easeOut(k);ctx.scale(sc,sc);ctx.translate(-n.x,-(ty-72));
+      text(n.y,n.x,ty-72,{size:72,color:n.c,weight:900,alpha:a*k,glow:n.c===RED?22:10,spacing:1});
+      ctx.restore();
+      text(n.sub,n.x,ty+44,{size:i===2?21:24,color:GREY,weight:700,alpha:a*k,spacing:2});
+    });
+    const wa=smooth(0.9,1.5,v)*aOut;
+    ctx.save();ctx.translate(540,1120);const ws=0.94+0.06*easeOut(smooth(0.9,1.6,v));ctx.scale(ws,ws);ctx.translate(-540,-1120);
+    text('ГИЛЬОТИНА',540,1120,{size:104,color:WHITE,weight:900,alpha:wa,spacing:6});
+    ctx.restore();
+    const lw=smooth(1.2,1.7,v)*420*aOut;
+    if(lw>0)fillPoly([[540-lw/2,1192],[540+lw/2,1192],[540+lw/2,1197],[540-lw/2,1197]],RED,1,18);
+    text('историческая реконструкция · собрано кодом',540,1290,{size:26,color:GREY,weight:500,alpha:smooth(1.3,1.8,v)*aOut,spacing:1});
+    text('без графических сцен насилия',540,1340,{size:24,color:GREY,weight:500,alpha:smooth(1.45,1.95,v)*aOut*0.8,spacing:1});
+  }
+}
+
+const SCENES=[
+  {t0:0.0,t1:3.4,fn:sceneTitle},
+  {t0:3.4,t1:8.4,fn:sceneAnatomy},
+  {t0:8.4,t1:13.4,fn:sceneMechanism},
+  {t0:13.4,t1:18.4,fn:sceneBlade},
+  {t0:18.4,t1:26.6,fn:sceneLouis},
+  {t0:26.6,t1:32.8,fn:sceneFigure},
+  {t0:32.8,t1:40.0,fn:sceneOutro},
+];
+
+const DRUM_T=[19.10,19.55,19.95,20.30,20.62,20.90,21.15,21.38,21.59,21.78,21.95,22.11,22.26,22.40,22.53,22.65,22.76,22.87,22.97,23.07,23.16,23.25,23.34,23.43,23.52,23.61,23.70,23.79,23.88];
+window.CUES=(()=>{
+  const c=[
+    {t:0.05,type:'whoosh'},{t:0.2,type:'drone'},
+    {t:3.4,type:'whoosh'},{t:6.15,type:'tick'},{t:6.6,type:'tick'},{t:7.0,type:'tick'},
+    {t:8.4,type:'whoosh'},{t:8.6,type:'scrape'},{t:9.75,type:'scrape'},{t:10.15,type:'impact'},{t:10.16,type:'boom'},
+    {t:13.4,type:'whoosh'},{t:14.9,type:'tick'},{t:15.3,type:'tick'},{t:15.7,type:'tick'},{t:16.1,type:'tick'},{t:16.5,type:'tick'},{t:16.9,type:'tick'},{t:17.2,type:'riser'},
+    {t:18.4,type:'whoosh'},{t:18.55,type:'drone'},{t:18.8,type:'creak'},
+    {t:19.9,type:'crowd',dur:3.3},
+    {t:23.55,type:'riser',dur:0.9},
+    {t:23.96,type:'scrape'},
+    {t:24.45,type:'boom'},{t:24.47,type:'crowd',dur:2.0},
+    {t:25.25,type:'heartbeat'},{t:26.05,type:'heartbeat'},
+    {t:26.6,type:'whoosh'},
+    {t:27.35,type:'tick'},{t:28.1,type:'tick'},{t:28.6,type:'tick'},{t:28.75,type:'chime'},
+    {t:29.65,type:'heartbeat'},{t:29.88,type:'heartbeat'},{t:30.0,type:'riser',dur:1.05},{t:30.08,type:'heartbeat'},{t:30.26,type:'heartbeat'},
+    {t:30.36,type:'scrape'},{t:31.05,type:'boom'},
+    {t:31.9,type:'heartbeat'},{t:32.35,type:'heartbeat'},{t:32.8,type:'whoosh'},
+    {t:32.98,type:'boom'},{t:33.7,type:'tick'},{t:34.1,type:'chime'},
+    {t:36.95,type:'whoosh'},{t:37.3,type:'tick'},{t:37.7,type:'tick'},{t:37.76,type:'chime'},{t:38.1,type:'tick'},{t:38.16,type:'chime'},
+    {t:39.35,type:'whoosh'},
+  ];
+  for(const t of DRUM_T) c.push({t,type:'drum'});
+  c.sort((a,b)=>a.t-b.t);
+  return c;
+})();
+window.DURATION=DURATION;
+
+window.renderFrame=function(t){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const frame=Math.round(t*FPS);
+  ctx.save();ctx.globalAlpha=0.5;
+  const g=ctx.createRadialGradient(540+Math.sin(t*0.4)*120,1500,50,540,1400,1100);
+  g.addColorStop(0,'rgba(120,0,0,0.10)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
+
+  for(const s of SCENES){if(t>=s.t0&&t<s.t1){s.fn(t-s.t0,s.t1-s.t0);break;}}
+
+  let fade=1;
+  for(const s of SCENES){
+    if(t>=s.t0&&t<s.t0+0.18)fade=Math.min(fade,(t-s.t0)/0.18);
+    if(t>s.t1-0.18&&t<s.t1)fade=Math.min(fade,(s.t1-t)/0.18);
+  }
+  if(t>DURATION-0.6)fade=Math.min(fade,(DURATION-t)/0.6);
+  if(fade<1)flash(1-clamp(fade),'#000');
+  vignette(0.9);
+  grain(frame,0.055);
+};
+window.renderFrame(0);
+</script>
+</body>
+</html>

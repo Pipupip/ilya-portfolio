@@ -1,0 +1,338 @@
+[
+  {
+    "t": 0.05,
+    "type": "whoosh"
+  },
+  {
+    "t": 0.2,
+    "type": "drone"
+  },
+  {
+    "t": 3.4,
+    "type": "whoosh"
+  },
+  {
+    "t": 6.15,
+    "type": "tick"
+  },
+  {
+    "t": 6.6,
+    "type": "tick"
+  },
+  {
+    "t": 7,
+    "type": "tick"
+  },
+  {
+    "t": 8.4,
+    "type": "whoosh"
+  },
+  {
+    "t": 8.6,
+    "type": "scrape"
+  },
+  {
+    "t": 9.75,
+    "type": "scrape"
+  },
+  {
+    "t": 10.15,
+    "type": "impact"
+  },
+  {
+    "t": 10.16,
+    "type": "boom"
+  },
+  {
+    "t": 13.4,
+    "type": "whoosh"
+  },
+  {
+    "t": 14.9,
+    "type": "tick"
+  },
+  {
+    "t": 15.3,
+    "type": "tick"
+  },
+  {
+    "t": 15.7,
+    "type": "tick"
+  },
+  {
+    "t": 16.1,
+    "type": "tick"
+  },
+  {
+    "t": 16.5,
+    "type": "tick"
+  },
+  {
+    "t": 16.9,
+    "type": "tick"
+  },
+  {
+    "t": 17.2,
+    "type": "riser"
+  },
+  {
+    "t": 18.4,
+    "type": "whoosh"
+  },
+  {
+    "t": 18.55,
+    "type": "drone"
+  },
+  {
+    "t": 18.8,
+    "type": "creak"
+  },
+  {
+    "t": 19.1,
+    "type": "drum"
+  },
+  {
+    "t": 19.55,
+    "type": "drum"
+  },
+  {
+    "t": 19.9,
+    "type": "crowd",
+    "dur": 3.3
+  },
+  {
+    "t": 19.95,
+    "type": "drum"
+  },
+  {
+    "t": 20.3,
+    "type": "drum"
+  },
+  {
+    "t": 20.62,
+    "type": "drum"
+  },
+  {
+    "t": 20.9,
+    "type": "drum"
+  },
+  {
+    "t": 21.15,
+    "type": "drum"
+  },
+  {
+    "t": 21.38,
+    "type": "drum"
+  },
+  {
+    "t": 21.59,
+    "type": "drum"
+  },
+  {
+    "t": 21.78,
+    "type": "drum"
+  },
+  {
+    "t": 21.95,
+    "type": "drum"
+  },
+  {
+    "t": 22.11,
+    "type": "drum"
+  },
+  {
+    "t": 22.26,
+    "type": "drum"
+  },
+  {
+    "t": 22.4,
+    "type": "drum"
+  },
+  {
+    "t": 22.53,
+    "type": "drum"
+  },
+  {
+    "t": 22.65,
+    "type": "drum"
+  },
+  {
+    "t": 22.76,
+    "type": "drum"
+  },
+  {
+    "t": 22.87,
+    "type": "drum"
+  },
+  {
+    "t": 22.97,
+    "type": "drum"
+  },
+  {
+    "t": 23.07,
+    "type": "drum"
+  },
+  {
+    "t": 23.16,
+    "type": "drum"
+  },
+  {
+    "t": 23.25,
+    "type": "drum"
+  },
+  {
+    "t": 23.34,
+    "type": "drum"
+  },
+  {
+    "t": 23.43,
+    "type": "drum"
+  },
+  {
+    "t": 23.52,
+    "type": "drum"
+  },
+  {
+    "t": 23.55,
+    "type": "riser",
+    "dur": 0.9
+  },
+  {
+    "t": 23.61,
+    "type": "drum"
+  },
+  {
+    "t": 23.7,
+    "type": "drum"
+  },
+  {
+    "t": 23.79,
+    "type": "drum"
+  },
+  {
+    "t": 23.88,
+    "type": "drum"
+  },
+  {
+    "t": 23.96,
+    "type": "scrape"
+  },
+  {
+    "t": 24.45,
+    "type": "boom"
+  },
+  {
+    "t": 24.47,
+    "type": "crowd",
+    "dur": 2
+  },
+  {
+    "t": 25.25,
+    "type": "heartbeat"
+  },
+  {
+    "t": 26.05,
+    "type": "heartbeat"
+  },
+  {
+    "t": 26.6,
+    "type": "whoosh"
+  },
+  {
+    "t": 27.35,
+    "type": "tick"
+  },
+  {
+    "t": 28.1,
+    "type": "tick"
+  },
+  {
+    "t": 28.6,
+    "type": "tick"
+  },
+  {
+    "t": 28.75,
+    "type": "chime"
+  },
+  {
+    "t": 29.65,
+    "type": "heartbeat"
+  },
+  {
+    "t": 29.88,
+    "type": "heartbeat"
+  },
+  {
+    "t": 30,
+    "type": "riser",
+    "dur": 1.05
+  },
+  {
+    "t": 30.08,
+    "type": "heartbeat"
+  },
+  {
+    "t": 30.26,
+    "type": "heartbeat"
+  },
+  {
+    "t": 30.36,
+    "type": "scrape"
+  },
+  {
+    "t": 31.05,
+    "type": "boom"
+  },
+  {
+    "t": 31.9,
+    "type": "heartbeat"
+  },
+  {
+    "t": 32.35,
+    "type": "heartbeat"
+  },
+  {
+    "t": 32.8,
+    "type": "whoosh"
+  },
+  {
+    "t": 32.98,
+    "type": "boom"
+  },
+  {
+    "t": 33.7,
+    "type": "tick"
+  },
+  {
+    "t": 34.1,
+    "type": "chime"
+  },
+  {
+    "t": 36.95,
+    "type": "whoosh"
+  },
+  {
+    "t": 37.3,
+    "type": "tick"
+  },
+  {
+    "t": 37.7,
+    "type": "tick"
+  },
+  {
+    "t": 37.76,
+    "type": "chime"
+  },
+  {
+    "t": 38.1,
+    "type": "tick"
+  },
+  {
+    "t": 38.16,
+    "type": "chime"
+  },
+  {
+    "t": 39.35,
+    "type": "whoosh"
+  }
+]

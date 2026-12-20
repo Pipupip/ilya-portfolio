@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>motion logo</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const W=1080,H=1080,FPS=30,DURATION=7.0;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const RED='#ff2b2b',WHITE='#f4f4f4',GREY='rgba(244,244,244,0.55)';
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
+const easeOut=t=>1-Math.pow(1-clamp(t),3);
+const easeInOut=t=>{t=clamp(t);return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+
+function pathLen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L;}
+function line(pts,prog,o={}){
+  const {color=RED,w=4,glow=20,alpha=1,cap='round',dash=null}=o;
+  if(alpha<=0||prog<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap=cap;ctx.lineJoin='round';
+  ctx.shadowColor=glow?color:'transparent';ctx.shadowBlur=glow;
+  if(dash)ctx.setLineDash(dash);
+  const total=pathLen(pts);let rem=total*clamp(prog);
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length&&rem>0;i++){
+    const dx=pts[i][0]-pts[i-1][0],dy=pts[i][1]-pts[i-1][1],seg=Math.hypot(dx,dy);
+    if(seg<=rem){ctx.lineTo(pts[i][0],pts[i][1]);rem-=seg;}
+    else{const k=rem/seg;ctx.lineTo(pts[i-1][0]+dx*k,pts[i-1][1]+dy*k);rem=0;}
+  }
+  ctx.stroke();ctx.restore();
+}
+function arc(cx,cy,r,a0,a1,prog,o={}){
+  const {color=RED,w=4,glow=20,alpha=1}=o;
+  if(alpha<=0||prog<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';
+  ctx.shadowColor=glow?color:'transparent';ctx.shadowBlur=glow;
+  ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+(a1-a0)*clamp(prog));ctx.stroke();ctx.restore();
+}
+function txt(s,x,y,o={}){
+  const {size=40,color=WHITE,weight=700,alpha=1,align='center',spacing=0,glow=0,baseline='middle'}=o;
+  if(alpha<=0)return;
+  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;
+  ctx.font=`${weight} ${size}px "Segoe UI", Arial, sans-serif`;
+  ctx.textAlign=align;ctx.textBaseline=baseline;
+  if(glow){ctx.shadowColor=color;ctx.shadowBlur=glow;}
+  if(spacing){
+    const ch=[...s],ws=ch.map(c=>ctx.measureText(c).width);
+    const total=ws.reduce((a,b)=>a+b,0)+spacing*(ch.length-1);
+    let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+    ctx.textAlign='left';
+    ch.forEach((c,i)=>{ctx.fillText(c,cx,y);cx+=ws[i]+spacing;});
+  } else ctx.fillText(s,x,y);
+  ctx.restore();
+}
+function grain(f,a=0.05){
+  ctx.save();ctx.globalAlpha=a;
+  let s=(f*9301+49297)%233280;
+  const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+  for(let i=0;i<900;i++){ctx.fillStyle=rnd()>0.5?'#fff':'#000';ctx.fillRect(rnd()*W,rnd()*H,2,2);}
+  ctx.restore();
+}
+function vignette(k=0.85){
+  const g=ctx.createRadialGradient(W/2,H*0.45,H*0.15,W/2,H*0.5,H*0.78);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.7,`rgba(0,0,0,${0.3*k})`);g.addColorStop(1,`rgba(0,0,0,${0.92*k})`);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+
+const CX=540, CY=430;
+
+function mark(prog, alpha=1, rot=0){
+  ctx.save();
+  ctx.translate(CX,CY);ctx.rotate(rot);ctx.translate(-CX,-CY);
+  // ring
+  arc(CX,CY,190,-Math.PI/2,Math.PI*1.5,smooth(0,0.55,prog),{color:RED,w:5,glow:26,alpha});
+  // M inside
+  const mp=smooth(0.25,1,prog);
+  line([[CX-105,CY+95],[CX-105,CY-85],[CX,CY+10],[CX+105,CY-85],[CX+105,CY+95]],mp,{color:WHITE,w:14,glow:16,alpha});
+  // accent dot
+  if(prog>0.75){
+    const k=smooth(0.75,1,prog);
+    ctx.save();ctx.globalAlpha=alpha*k;ctx.fillStyle=RED;
+    ctx.shadowColor=RED;ctx.shadowBlur=30;
+    ctx.beginPath();ctx.arc(CX,CY-150,12*k,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+}
+
+function sweep(t, a){
+  if(a<=0)return;
+  const x=lerp(-300,W+300,a);
+  const g=ctx.createLinearGradient(x-220,0,x+220,0);
+  g.addColorStop(0,'rgba(255,255,255,0)');
+  g.addColorStop(0.5,'rgba(255,255,255,0.35)');
+  g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+}
+
+window.DURATION=DURATION;
+window.CUES=[
+  {t:0.10,type:'whoosh'},
+  {t:1.10,type:'riser'},
+  {t:2.60,type:'impact'},
+  {t:4.10,type:'whoosh'},
+  {t:5.90,type:'whoosh'},
+];
+
+window.renderFrame=function(t){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const f=Math.round(t*FPS);
+
+  // red haze
+  const g=ctx.createRadialGradient(CX,CY+120,60,CX,CY+120,760);
+  g.addColorStop(0,'rgba(120,0,0,0.16)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // intro line
+  const lp=smooth(0.0,0.5,t);
+  if(t<1.1) line([[CX-360,H/2],[CX+360,H/2]],lp,{color:RED,w:2,glow:10,alpha:0.8});
+
+  // mark
+  const mp=smooth(0.55,2.2,t);
+  const rot=lerp(-0.12,0,easeOut(smooth(1.2,2.8,t)));
+  mark(mp,1,rot);
+
+  // pulse ring
+  if(t>2.4){
+    const k=smooth(2.4,3.6,t);
+    arc(CX,CY,190+80*k,0,Math.PI*2,k,{color:RED,w:2,glow:10,alpha:0.35*(1-k)});
+  }
+
+  // light sweep across mark
+  if(t>2.6&&t<3.4) sweep(t,(t-2.6)/0.8);
+
+  // wordmark
+  const wa=smooth(3.4,4.5,t);
+  const rise=(1-wa)*24;
+  txt('MOTION LAB',CX,760+rise,{size:76,color:WHITE,weight:900,alpha:wa,spacing:6});
+
+  const da=smooth(4.4,5.3,t);
+  const lw=smooth(4.2,4.9,t)*420;
+  if(lw>0){
+    ctx.save();ctx.globalAlpha=0.5;ctx.fillStyle=WHITE;
+    ctx.fillRect(CX-lw/2,830,lw,2);ctx.restore();
+  }
+  txt('DESIGN · MOTION · CODE',CX,890,{size:26,color:GREY,weight:600,alpha:da,spacing:8});
+
+  // subtle hold pulse
+  if(t>5.4){
+    const k=smooth(5.4,6.4,t);
+    txt('DESIGN · MOTION · CODE',CX,890,{size:26,color:RED,weight:600,alpha:0.0+0.0*k,spacing:8});
+  }
+
+  // fade in/out
+  let fade=1;
+  fade=Math.min(fade,smooth(0,0.25,t));
+  fade=Math.min(fade,1-smooth(DURATION-0.55,DURATION,t));
+  if(fade<1){ctx.save();ctx.globalAlpha=1-clamp(fade);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.restore();}
+
+  vignette(0.8);
+  grain(f,0.045);
+};
+window.renderFrame(0);
+</script>
+</body>
+</html>

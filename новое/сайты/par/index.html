@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПАР — кофейня и обжарочная у парка</title>
+<meta name="description" content="ПАР — концепт лендинга маленькой кофейни: своя обжарка, завтраки с 6:30, фильтр дня и столики у окна. Меню, атмосфера, бронь стола и как нас найти.">
+<meta name="theme-color" content="#F4E9D6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231E130E'/><path d='M9 14h13a0 0 0 0 1 0 0c0 5-3 8-6.5 8S9 19 9 14z' fill='%23F4E9D6'/><path d='M22 15c4 0 4 6 0 6' fill='none' stroke='%23F4E9D6' stroke-width='2'/><path d='M12 10c-1-2 2-2 1-4M17 10c-1-2 2-2 1-4' fill='none' stroke='%23E8522B' stroke-width='1.8' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- Шапка -->
+<header class="hdr" id="top">
+  <a class="logo" href="#top" aria-label="ПАР — наверх">пар<span>.</span></a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#menu">Меню</a>
+    <a href="#about">О кофейне</a>
+    <a href="#mood">Атмосфера</a>
+    <a href="#visit">Контакты</a>
+  </nav>
+  <div class="hdr-r">
+    <span class="status" id="openStatus"><i></i><span>сегодня до 22:00</span></span>
+    <a class="btn btn-sm btn-tomato hdr-cta" href="#visit">Забронировать</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="#menu">Меню <i>01</i></a>
+      <a href="#about">О кофейне <i>02</i></a>
+      <a href="#mood">Атмосфера <i>03</i></a>
+      <a href="#visit">Контакты <i>04</i></a>
+    </nav>
+    <div class="mnav-foot">
+      <span class="status" id="openStatusM"><i></i><span>сегодня до 22:00</span></span>
+      <a class="btn btn-tomato btn-md" href="#visit">Забронировать стол</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Герой -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker rv">кофейня · обжарочная · завтраки</p>
+      <h1 class="rv" style="transition-delay:.05s">Кофе, пар<br>и <em>ничего</em><br>лишнего.</h1>
+      <p class="lead rv" style="transition-delay:.1s">Маленькая кофейня у парка: сами обжариваем зерно, с шести утра печём круассаны и не спорим с теми, кто любит капучино с корицей.</p>
+      <div class="cta rv" style="transition-delay:.15s">
+        <a class="btn btn-tomato" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-line" href="#visit">Как добраться</a>
+      </div>
+      <div class="hero-meta rv" style="transition-delay:.2s">
+        <span><b>Пн–Пт</b> 08:00–22:00</span>
+        <span><b>Сб–Вс</b> 09:00–23:00</span>
+        <span><b>Адрес</b> Б. Никитская, 12</span>
+      </div>
+    </div>
+
+    <div class="hero-art rv" style="transition-delay:.08s">
+      <div class="ha-top" aria-hidden="true"><span>espresso bar</span><span>est. 2019</span></div>
+      <svg class="cup-svg" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="pc-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#E4D3BA"/></linearGradient>
+          <linearGradient id="pc-coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E4E2A"/><stop offset="1" stop-color="#572B15"/></linearGradient>
+          <clipPath id="pc-clip"><path d="M120 236 C124 330 180 390 260 390 C340 390 396 330 400 236 Z"/></clipPath>
+        </defs>
+        <!-- подложка -->
+        <circle cx="260" cy="286" r="212" fill="#F2C14E" opacity=".08"/>
+        <circle cx="260" cy="286" r="170" stroke="#F4E9D6" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 10"/>
+        <!-- блюдце -->
+        <ellipse cx="260" cy="412" rx="190" ry="33" fill="rgba(0,0,0,.28)"/>
+        <ellipse cx="260" cy="404" rx="190" ry="33" fill="#F6ECD9"/>
+        <ellipse cx="260" cy="400" rx="190" ry="33" fill="#FFF7E9"/>
+        <ellipse cx="260" cy="400" rx="118" ry="19" fill="#E9DAC2"/>
+        <!-- ручка -->
+        <path d="M372 268 C444 262 448 354 362 350" stroke="#F3E6D0" stroke-width="27" stroke-linecap="round"/>
+        <path d="M374 280 C420 278 424 336 366 336" stroke="#D9C7AB" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+        <!-- чашка -->
+        <path d="M120 236 C124 330 180 390 260 390 C340 390 396 330 400 236 Z" fill="url(#pc-body)"/>
+        <g clip-path="url(#pc-clip)">
+          <path d="M112 276 C176 302 344 302 408 276 L408 308 C344 336 176 336 112 308 Z" fill="#E8522B"/>
+          <path d="M148 320 C200 336 320 336 372 320" stroke="#F4E9D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <ellipse cx="196" cy="330" rx="26" ry="78" fill="#fff" opacity=".16" transform="rotate(20 196 330)"/>
+        </g>
+        <!-- ободок и кофе -->
+        <ellipse cx="260" cy="236" rx="140" ry="38" fill="#FFF9EE"/>
+        <ellipse cx="260" cy="239" rx="126" ry="31" fill="#6B3A22"/>
+        <ellipse cx="260" cy="243" rx="126" ry="31" fill="url(#pc-coffee)"/>
+        <!-- латте-арт -->
+        <path d="M260 270 C246 258 222 244 222 226 C222 211 239 206 250 216 C254 220 258 225 260 232 C262 225 266 220 270 216 C281 206 298 211 298 226 C298 244 274 258 260 270 Z" fill="#F6E3C4" opacity=".94"/>
+        <path d="M260 258 C252 251 238 242 238 230 C238 222 248 219 254 225 C257 228 259 231 260 235 C261 231 263 228 266 225 C272 219 282 222 282 230 C282 242 268 251 260 258 Z" fill="#8E4E2A" opacity=".55"/>
+        <!-- пар -->
+        <g class="steam" stroke="#F4E9D6" stroke-width="9" stroke-linecap="round">
+          <path class="st1" d="M206 190 C188 160 222 140 206 106 C196 86 206 70 214 62"/>
+          <path class="st2" d="M260 176 C240 144 276 120 260 86 C252 68 262 52 268 44"/>
+          <path class="st3" d="M314 190 C296 162 328 140 314 108 C306 90 314 74 322 66"/>
+        </g>
+        <!-- зёрна -->
+        <g>
+          <g transform="translate(86 424) rotate(-24)"><ellipse rx="18" ry="12" fill="#9A5731"/><path d="M-14 0 C-5 -5 5 5 14 0" stroke="#F4E9D6" stroke-width="2.5" fill="none" opacity=".7"/></g>
+          <g transform="translate(442 426) rotate(22)"><ellipse rx="18" ry="12" fill="#9A5731"/><path d="M-14 0 C-5 -5 5 5 14 0" stroke="#F4E9D6" stroke-width="2.5" fill="none" opacity=".7"/></g>
+          <g transform="translate(96 178) rotate(36)"><ellipse rx="16" ry="10.5" fill="#9A5731"/><path d="M-12 0 C-4 -4 4 4 12 0" stroke="#F4E9D6" stroke-width="2.2" fill="none" opacity=".7"/></g>
+          <g transform="translate(462 190) rotate(-32)"><ellipse rx="16" ry="10.5" fill="#9A5731"/><path d="M-12 0 C-4 -4 4 4 12 0" stroke="#F4E9D6" stroke-width="2.2" fill="none" opacity=".7"/></g>
+        </g>
+      </svg>
+      <div class="ha-bot" aria-hidden="true"><span>фильтр дня · 250 ₽</span><span>Москва · с 8:00 до 22:00</span></div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-grp">
+        <span>своя обжарка</span><i>✦</i><span>круассаны с 6:30</span><i>✦</i><span>фильтр дня</span><i>✦</i><span>завтраки до 14:00</span><i>✦</i><span>столики у окна</span><i>✦</i><span>кофе с собой</span><i>✦</i>
+      </div>
+      <div class="ticker-grp">
+        <span>своя обжарка</span><i>✦</i><span>круассаны с 6:30</span><i>✦</i><span>фильтр дня</span><i>✦</i><span>завтраки до 14:00</span><i>✦</i><span>столики у окна</span><i>✦</i><span>кофе с собой</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- О кофейне -->
+  <section class="sec about" id="about">
+    <div class="sec-head">
+      <p class="label rv">01 — о кофейне</p>
+      <div>
+        <h2 class="h2 rv">Мы просто <em>очень</em> любим кофе</h2>
+        <p class="about-lead rv">«ПАР» открылся в 2019 году в маленьком помещении с одним столом и большой кофемашиной. С тех пор мало что изменилось: столов стало больше, а зерно мы по-прежнему обжариваем сами — по вторникам и пятницам, прямо за стойкой.</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li class="rv"><b>2019</b><span>год, с которого мы варим</span></li>
+      <li class="rv" style="transition-delay:.05s"><b>3</b><span>сорта зерна недели — всегда разные</span></li>
+      <li class="rv" style="transition-delay:.1s"><b>6:30</b><span>во сколько достаём первый круассан</span></li>
+      <li class="rv" style="transition-delay:.15s"><b>48</b><span>мест: у окна, за стойкой и на террасе</span></li>
+    </ul>
+    <div class="steps">
+      <article class="step rv">
+        <span class="step-n">01</span>
+        <div><h3>Зерно</h3><p>Пробуем десятки микролотов и берём только то, что хочется пить без сахара. Каждую неделю в меню — новое зерно дня.</p></div>
+      </article>
+      <article class="step rv" style="transition-delay:.06s">
+        <span class="step-n">02</span>
+        <div><h3>Обжарка</h3><p>Обжариваем маленькими партиями в барабане на 5 кг. Светлая обжарка — для фильтра, чуть темнее — для эспрессо и капучино.</p></div>
+      </article>
+      <article class="step rv" style="transition-delay:.12s">
+        <span class="step-n">03</span>
+        <div><h3>Чашка</h3><p>Взвешиваем каждую порцию, настраиваем помол каждые пару часов и не стесняемся спросить, каким вы любите кофе.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section class="sec menu" id="menu">
+    <div class="sec-head">
+      <p class="label">02 — меню</p>
+      <div>
+        <h2 class="h2">Что <em>в чашке</em></h2>
+        <p class="menu-note">Меню меняется по сезонам. Зерно недели и свежую выпечку смотрите на доске у стойки.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Разделы меню">
+      <button class="tab active" id="tab-coffee" role="tab" aria-selected="true" aria-controls="panel-coffee" data-tab="coffee" type="button">Кофе</button>
+      <button class="tab" id="tab-notcoffee" role="tab" aria-selected="false" aria-controls="panel-notcoffee" data-tab="notcoffee" tabindex="-1" type="button">Не кофе</button>
+      <button class="tab" id="tab-breakfast" role="tab" aria-selected="false" aria-controls="panel-breakfast" data-tab="breakfast" tabindex="-1" type="button">Завтраки</button>
+      <button class="tab" id="tab-sweet" role="tab" aria-selected="false" aria-controls="panel-sweet" data-tab="sweet" tabindex="-1" type="button">Сладкое</button>
+    </div>
+
+    <div class="menu-layout">
+      <div class="panels">
+        <div class="panel active" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" data-panel="coffee">
+          <ul class="items">
+            <li class="mi"><div class="mi-top"><b>Эспрессо</b><span class="dots"></span><b class="mi-price">180 ₽</b></div><p>Плотный, с нотами тёмного шоколада и миндаля</p></li>
+            <li class="mi"><div class="mi-top"><b>Капучино <span class="tag">хит</span></b><span class="dots"></span><b class="mi-price">280 ₽</b></div><p>Молоко 3,2% или растительное на выбор</p></li>
+            <li class="mi"><div class="mi-top"><b>Флэт уайт</b><span class="dots"></span><b class="mi-price">300 ₽</b></div><p>Двойной ристретто и тонкий слой молочной пены</p></li>
+            <li class="mi"><div class="mi-top"><b>Фильтр дня <span class="tag">хит</span></b><span class="dots"></span><b class="mi-price">250 ₽</b></div><p>Зерно недели: Эфиопия Гуджи, завариваем в V60</p></li>
+            <li class="mi"><div class="mi-top"><b>Раф лаванда</b><span class="dots"></span><b class="mi-price">340 ₽</b></div><p>Сливки и лавандовый сироп собственного приготовления</p></li>
+            <li class="mi"><div class="mi-top"><b>Эспрессо-тоник</b><span class="dots"></span><b class="mi-price">320 ₽</b></div><p>Тоник, апельсин и эспрессо — освежает в жару</p></li>
+          </ul>
+        </div>
+        <div class="panel" id="panel-notcoffee" role="tabpanel" aria-labelledby="tab-notcoffee" data-panel="notcoffee" hidden>
+          <ul class="items">
+            <li class="mi"><div class="mi-top"><b>Матча-латте <span class="tag">хит</span></b><span class="dots"></span><b class="mi-price">320 ₽</b></div><p>Церемониальная матча и молоко на выбор</p></li>
+            <li class="mi"><div class="mi-top"><b>Какао с маршмеллоу</b><span class="dots"></span><b class="mi-price">280 ₽</b></div><p>На тёмном шоколаде, с ванилью и мягким маршмеллоу</p></li>
+            <li class="mi"><div class="mi-top"><b>Чай «Лес»</b><span class="dots"></span><b class="mi-price">240 ₽</b></div><p>Облепиха, чабрец и ложка мёда — завариваем в чайнике</p></li>
+            <li class="mi"><div class="mi-top"><b>Лимонад «Тархун»</b><span class="dots"></span><b class="mi-price">260 ₽</b></div><p>Домашний, с эстрагоном, лаймом и содовой</p></li>
+            <li class="mi"><div class="mi-top"><b>Апельсиновый фреш</b><span class="dots"></span><b class="mi-price">290 ₽</b></div><p>Выжимаем при вас — четыре апельсина в стакане</p></li>
+            <li class="mi"><div class="mi-top"><b>Горячий шоколад</b><span class="dots"></span><b class="mi-price">300 ₽</b></div><p>Густой, на сливках, с щепоткой соли и перца чили</p></li>
+          </ul>
+        </div>
+        <div class="panel" id="panel-breakfast" role="tabpanel" aria-labelledby="tab-breakfast" data-panel="breakfast" hidden>
+          <div class="panel-note">Подаём каждый день до 14:00, по выходным — до 15:00.</div>
+          <ul class="items">
+            <li class="mi"><div class="mi-top"><b>Круассан классический</b><span class="dots"></span><b class="mi-price">160 ₽</b></div><p>На французском масле, печём дважды в день</p></li>
+            <li class="mi"><div class="mi-top"><b>Круассан с миндальным кремом <span class="tag">хит</span></b><span class="dots"></span><b class="mi-price">240 ₽</b></div><p>С миндальными лепестками и сахарной пудрой</p></li>
+            <li class="mi"><div class="mi-top"><b>Скрэмбл на бриоши</b><span class="dots"></span><b class="mi-price">390 ₽</b></div><p>Три яйца, сливочный крем и зелёный лук на тёплой бриоши</p></li>
+            <li class="mi"><div class="mi-top"><b>Сырники с ягодами</b><span class="dots"></span><b class="mi-price">360 ₽</b></div><p>Из фермерского творога, со сметаной и малиновым соусом</p></li>
+            <li class="mi"><div class="mi-top"><b>Авокадо-тост</b><span class="dots"></span><b class="mi-price">420 ₽</b></div><p>На ржаном хлебе, с яйцом пашот и семенами чиа</p></li>
+            <li class="mi"><div class="mi-top"><b>Овсянка на кокосовом молоке</b><span class="dots"></span><b class="mi-price">290 ₽</b></div><p>С карамелизированным бананом и грецким орехом</p></li>
+          </ul>
+        </div>
+        <div class="panel" id="panel-sweet" role="tabpanel" aria-labelledby="tab-sweet" data-panel="sweet" hidden>
+          <ul class="items">
+            <li class="mi"><div class="mi-top"><b>Баскский чизкейк <span class="tag">хит</span></b><span class="dots"></span><b class="mi-price">340 ₽</b></div><p>С карамельной корочкой и сливочным кремом</p></li>
+            <li class="mi"><div class="mi-top"><b>Тирамису в стакане</b><span class="dots"></span><b class="mi-price">320 ₽</b></div><p>На эспрессо недели, с mascarpone и какао</p></li>
+            <li class="mi"><div class="mi-top"><b>Брауни с фундуком</b><span class="dots"></span><b class="mi-price">220 ₽</b></div><p>Плотный, с солёной карамелью внутри</p></li>
+            <li class="mi"><div class="mi-top"><b>Морковный торт</b><span class="dots"></span><b class="mi-price">310 ₽</b></div><p>С грецким орехом и кремом из сливочного сыра</p></li>
+            <li class="mi"><div class="mi-top"><b>Канноли с рикоттой</b><span class="dots"></span><b class="mi-price">260 ₽</b></div><p>Хрустящая трубочка, рикотта, апельсиновая цедра</p></li>
+            <li class="mi"><div class="mi-top"><b>Печенье с шоколадом</b><span class="dots"></span><b class="mi-price">120 ₽</b></div><p>Мягкое внутри, с кусочками тёмного шоколада</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="feature" aria-label="Зерно недели">
+        <p class="f-label">зерно недели</p>
+        <h3>Эфиопия<br>Гуджи</h3>
+        <p class="f-desc">Мытая обработка, светлая обжарка. В чашке — бергамот, чёрный чай и спелый персик.</p>
+        <ul class="f-list">
+          <li><span>Фильтр V60</span><b>250 ₽</b></li>
+          <li><span>Эспрессо</span><b>220 ₽</b></li>
+          <li><span>200 г зерна домой</span><b>690 ₽</b></li>
+        </ul>
+        <svg class="f-art" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+          <path d="M22 96 C52 70 84 62 118 66 C138 68 154 76 164 88" stroke="#8FA982" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 80 C44 62 48 48 62 40 C74 54 70 70 52 80 Z" fill="#8FA982"/>
+          <path d="M84 68 C82 48 92 34 108 30 C114 48 106 62 84 68 Z" fill="#8FA982"/>
+          <path d="M118 68 C124 52 138 44 152 44 C150 60 138 70 118 68 Z" fill="#F2C14E"/>
+          <g transform="translate(52 98) rotate(-18)"><ellipse rx="15" ry="10" fill="#F2C14E"/><path d="M-11 0 C-4 -4 4 4 11 0" stroke="#1E130E" stroke-width="2.2"/></g>
+          <g transform="translate(86 104) rotate(12)"><ellipse rx="15" ry="10" fill="#F4E9D6"/><path d="M-11 0 C-4 -4 4 4 11 0" stroke="#1E130E" stroke-width="2.2"/></g>
+        </svg>
+        <p class="f-foot">новая обжарка — по вторникам и пятницам</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Атмосфера -->
+  <section class="sec mood" id="mood">
+    <div class="sec-head">
+      <p class="label light">03 — атмосфера</p>
+      <div>
+        <h2 class="h2">Пахнет кофе, печеньем <em>и утром</em></h2>
+      </div>
+    </div>
+    <div class="posters">
+      <article class="poster poster-a rv">
+        <div class="poster-art art-vinyl" aria-hidden="true">
+          <div class="vinyl"><i></i></div>
+          <span class="note-one">♪ soul · jazz · indie</span>
+        </div>
+        <div class="poster-cap"><span>01 / музыка</span><p>Плейлист собираем сами: соул, джаз и немного инди. Винил можно полистать у стойки.</p></div>
+      </article>
+      <article class="poster poster-b rv" style="transition-delay:.08s">
+        <div class="poster-art" aria-hidden="true">
+          <svg viewBox="0 0 260 240" fill="none">
+            <rect x="44" y="26" width="172" height="178" rx="14" fill="#F4E9D6"/>
+            <rect x="56" y="38" width="70" height="72" rx="6" fill="#F2C14E"/>
+            <rect x="134" y="38" width="70" height="72" rx="6" fill="#F7DFA6"/>
+            <rect x="56" y="118" width="70" height="74" rx="6" fill="#F7DFA6"/>
+            <rect x="134" y="118" width="70" height="74" rx="6" fill="#F2C14E"/>
+            <circle cx="94" cy="76" r="22" fill="#E8522B"/>
+            <g stroke="#E8522B" stroke-width="5" stroke-linecap="round"><path d="M94 44v-9"/><path d="M94 108v9"/><path d="M62 76h-9"/><path d="M126 76h9"/><path d="M72 54l-6-6"/><path d="M116 98l6 6"/><path d="M116 54l6-6"/><path d="M72 98l-6 6"/></g>
+            <path d="M78 158 C78 140 88 132 102 132 C116 132 126 140 126 158 Z" fill="#8FA982"/>
+            <rect x="96" y="158" width="12" height="24" fill="#8FA982" opacity=".7"/>
+            <path d="M150 166 C158 150 176 150 184 166 Z" fill="#1E130E"/>
+            <rect x="163" y="166" width="8" height="18" fill="#1E130E"/>
+            <path d="M130 24v-12M198 24v-12" stroke="#F4E9D6" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="poster-cap"><span>02 / свет</span><p>Окна выходят на юг: солнце заглядывает к нам с девяти утра и до самой трёх.</p></div>
+      </article>
+      <article class="poster poster-c rv" style="transition-delay:.16s">
+        <div class="poster-art" aria-hidden="true">
+          <svg viewBox="0 0 260 240" fill="none">
+            <ellipse cx="130" cy="190" rx="94" ry="16" fill="rgba(30,19,14,.18)"/>
+            <path d="M62 124 C66 170 92 190 130 190 C168 190 194 170 198 124 Z" fill="#F4E9D6"/>
+            <path d="M62 124 H198" stroke="#1E130E" stroke-width="6" stroke-linecap="round"/>
+            <path d="M192 138 C232 134 234 174 188 176" stroke="#F4E9D6" stroke-width="13" stroke-linecap="round"/>
+            <ellipse cx="130" cy="124" rx="68" ry="16" fill="#6B3A22"/>
+            <ellipse cx="130" cy="126" rx="68" ry="16" fill="#E8522B" opacity=".0"/>
+            <path d="M130 142 C120 134 106 126 106 114 C106 104 118 101 124 108 C127 111 129 114 130 118 C131 114 133 111 136 108 C142 101 154 104 154 114 C154 126 140 134 130 142 Z" fill="#F2C14E"/>
+            <g stroke="#F4E9D6" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M100 96 C90 80 108 70 100 52"/><path d="M130 88 C120 72 138 60 130 42"/><path d="M160 96 C150 82 168 70 160 54"/></g>
+            <g fill="#F2C14E"><circle cx="42" cy="62" r="5"/><circle cx="218" cy="88" r="4"/><circle cx="206" cy="48" r="3"/><circle cx="54" cy="200" r="4"/></g>
+          </svg>
+        </div>
+        <div class="poster-cap"><span>03 / столы</span><p>Шесть столов и один длинный — для больших компаний, дней рождения и долгих завтраков.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Контакты и бронь -->
+  <section class="sec visit" id="visit">
+    <div class="sec-head">
+      <p class="label rv">04 — как нас найти</p>
+      <div>
+        <h2 class="h2 rv">Заходите <em>на пар</em></h2>
+      </div>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-info">
+        <div class="v-block rv">
+          <h3>Адрес</h3>
+          <p class="v-big">Москва,<br>Большая Никитская, 12</p>
+          <p class="v-sub">Вход со двора, вывеска «ПАР». Четыре минуты пешком от метро «Арбатская».</p>
+        </div>
+        <div class="v-block v-hours rv" style="transition-delay:.05s">
+          <h3>Часы работы</h3>
+          <dl>
+            <div><dt>Понедельник — пятница</dt><dd>08:00 — 22:00</dd></div>
+            <div><dt>Суббота — воскресенье</dt><dd>09:00 — 23:00</dd></div>
+            <div><dt>Завтраки</dt><dd>до 14:00 (вых. — до 15:00)</dd></div>
+          </dl>
+        </div>
+        <div class="v-contacts rv" style="transition-delay:.1s">
+          <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+          <a href="mailto:hello@par-coffee.example">hello@par-coffee.example</a>
+        </div>
+        <div class="map-card rv" style="transition-delay:.12s" aria-label="Схематичная карта: кофейня ПАР на Большой Никитской, 12">
+          <svg viewBox="0 0 560 300" fill="none" role="img" aria-hidden="true">
+            <rect width="560" height="300" fill="#E9DDC8"/>
+            <path d="M352 -12 C420 22 470 64 572 52 L572 148 C492 168 430 142 372 120 C326 102 322 42 352 -12 Z" fill="#B7C9A7"/>
+            <g fill="#D9CBB4">
+              <rect x="24" y="92" width="88" height="52" rx="8"/><rect x="28" y="222" width="90" height="48" rx="8"/><rect x="196" y="20" width="90" height="34" rx="8"/><rect x="386" y="186" width="96" height="54" rx="8"/><rect x="424" y="250" width="90" height="34" rx="8"/><rect x="214" y="228" width="86" height="44" rx="8"/>
+            </g>
+            <g stroke="#FAF4E8" stroke-width="18" stroke-linecap="round">
+              <path d="M-12 206 C118 188 214 198 322 162 C414 132 474 132 574 112"/>
+              <path d="M158 -12 L150 314"/><path d="M336 -12 L364 314"/><path d="M-12 66 L574 40"/>
+            </g>
+            <g stroke="#D8C8AC" stroke-width="2.5" stroke-dasharray="9 10">
+              <path d="M-12 206 C118 188 214 198 322 162 C414 132 474 132 574 112"/>
+              <path d="M158 -12 L150 314"/><path d="M336 -12 L364 314"/>
+            </g>
+            <g stroke="#9BB08B" stroke-width="3" stroke-linecap="round">
+              <path d="M400 92l12-24M400 92l12 2M420 108l4-26M420 108l14-10M454 90l10-20M454 90l12 4M492 102l2-24"/>
+            </g>
+            <text x="34" y="172" fill="rgba(30,19,14,.55)" font-family="Consolas, monospace" font-size="11" letter-spacing="2.5">БОЛЬШАЯ НИКИТСКАЯ</text>
+            <text x="170" y="46" fill="rgba(30,19,14,.45)" font-family="Consolas, monospace" font-size="10" letter-spacing="2" transform="rotate(88 170 46)">МАЛАЯ БРОННАЯ</text>
+            <circle cx="462" cy="70" r="11" fill="#E8522B"/>
+            <text x="462" y="75" text-anchor="middle" fill="#F4E9D6" font-family="Arial, sans-serif" font-weight="800" font-size="13">М</text>
+            <text x="444" y="75" text-anchor="end" fill="#1E130E" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Арбатская · 4 мин</text>
+            <g class="map-pin" transform="translate(268 168)">
+              <circle class="pin-pulse" r="44" fill="rgba(232,82,43,.28)"/>
+              <circle r="31" fill="#1E130E" stroke="#F4E9D6" stroke-width="4"/>
+              <text y="6" text-anchor="middle" fill="#F4E9D6" font-family="Bahnschrift, Arial Narrow, sans-serif" font-weight="700" font-size="17" letter-spacing=".5">ПАР</text>
+              <path d="M-8 28 L0 44 L8 28 Z" fill="#1E130E"/>
+              <g transform="translate(0 -56)">
+                <rect x="-78" y="-18" width="156" height="32" rx="16" fill="#F4E9D6" stroke="#1E130E" stroke-width="2.5"/>
+                <text y="3" text-anchor="middle" fill="#1E130E" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="13">Б. Никитская, 12</text>
+              </g>
+            </g>
+          </svg>
+          <div class="map-foot"><span>Схема · не масштаб</span><span>выход из метро — налево, мимо парка</span></div>
+        </div>
+      </div>
+
+      <div class="book-wrap rv" style="transition-delay:.08s">
+        <form class="book" id="bookForm" novalidate>
+          <p class="label">бронь стола</p>
+          <h3>Занять столик</h3>
+          <p class="book-sub">Оставьте заявку — перезвоним в течение 15 минут и всё подтвердим. Или просто заходите: места обычно есть.</p>
+          <div class="fld">
+            <label for="bName">Имя</label>
+            <input id="bName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+            <small class="err" id="bNameErr"></small>
+          </div>
+          <div class="fld">
+            <label for="bPhone">Телефон</label>
+            <input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            <small class="err" id="bPhoneErr"></small>
+          </div>
+          <div class="fld-row">
+            <div class="fld">
+              <label for="bDate">Дата</label>
+              <input id="bDate" name="date" type="date">
+              <small class="err" id="bDateErr"></small>
+            </div>
+            <div class="fld">
+              <label for="bTime">Время</label>
+              <select id="bTime" name="time"></select>
+              <small class="err" id="bTimeErr"></small>
+            </div>
+          </div>
+          <div class="fld-row">
+            <div class="fld">
+              <label for="bGuests">Сколько гостей</label>
+              <select id="bGuests" name="guests">
+                <option value="1">1 гость</option>
+                <option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option>
+                <option value="4">4 гостя</option>
+                <option value="5">5 гостей</option>
+                <option value="6">6 гостей</option>
+                <option value="7">7 гостей</option>
+                <option value="8">8 гостей</option>
+              </select>
+              <small class="err" id="bGuestsErr"></small>
+            </div>
+            <div class="fld">
+              <label for="bZone">Где сесть</label>
+              <select id="bZone" name="zone">
+                <option>У окна</option>
+                <option>У стойки</option>
+                <option>За большим столом</option>
+                <option>На террасе</option>
+              </select>
+              <small class="err" id="bZoneErr"></small>
+            </div>
+          </div>
+          <div class="fld">
+            <label for="bNote">Пожелания <span class="opt">— необязательно</span></label>
+            <textarea id="bNote" name="note" rows="2" placeholder="Детский стул, повод, любимый столик…"></textarea>
+          </div>
+          <button class="btn btn-tomato btn-wide" type="submit">Забронировать стол</button>
+          <p class="fine">Демо-форма: заявка никуда не отправляется и бронь не создаётся.</p>
+        </form>
+        <div class="book book-done" id="bookDone" hidden>
+          <span class="done-ic" aria-hidden="true">✓</span>
+          <p class="label">заявка принята</p>
+          <h3>Стол ждёт вас!</h3>
+          <p class="done-sum" id="doneSummary"></p>
+          <p class="done-note">Это демо: мы ничего не отправили и не позвоним. Но в настоящей кофейне «ПАР» обязательно накрыли бы столик к вашему приходу.</p>
+          <button class="btn btn-line btn-wide" id="bookAgain" type="button">Забронировать ещё</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Подвал -->
+<footer class="ftr">
+  <div class="ftr-top">
+    <p class="ftr-big">До встречи<br><em>у стойки.</em></p>
+    <div class="ftr-cols">
+      <div><h4>адрес</h4><p>Москва, Большая Никитская, 12<br>вход со двора, вывеска «ПАР»</p></div>
+      <div><h4>часы</h4><p>Пн–Пт — 08:00–22:00<br>Сб–Вс — 09:00–23:00</p></div>
+      <div><h4>связь</h4><a href="tel:+74950000000">+7 (495) 000-00-00</a><a href="mailto:hello@par-coffee.example">hello@par-coffee.example</a><a href="#visit">Забронировать стол</a></div>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <a class="logo ftr-logo" href="#top">пар<span>.</span></a>
+    <p>© 2026 ПАР. Концепт-лендинг вымышленной кофейни: адрес, цены и контакты придуманы. Демо-проект.</p>
+    <p class="made">сварено на чистом коде</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

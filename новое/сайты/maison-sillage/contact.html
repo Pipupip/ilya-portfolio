@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакт — Maison Sillage</title>
+<meta name="description" content="Бутик Maison Sillage в Париже, выездные примерки в Москве, запись на приватный показ и ответы на вопросы.">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0908'/><text x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%23c9a66b'>S</text></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contact">
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div class="cursor" id="cur" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="brand" href="index.html" aria-label="Maison Sillage — на главную">SILLAGE</a>
+  <nav aria-label="Основная навигация">
+    <a href="collection.html">Коллекция</a>
+    <a href="atelier.html">Ателье</a>
+    <a href="contact.html" class="active">Контакт</a>
+    <div class="menu-extra" aria-hidden="true">
+      <a href="collection.html#fumee">Fumée Dorée</a>
+      <a href="collection.html#rose">Rose Cuir</a>
+      <a href="collection.html#iris">Iris de Minuit</a>
+    </div>
+  </nav>
+  <a class="pill" href="#contact">Написать нам</a>
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+  <!-- HEAD -->
+  <section id="head" class="sec page-head" data-gl data-gl-mode="present"
+           data-gl-x="0.42" data-gl-y="0.0" data-gl-s="0.6" data-gl-ry="0.30"
+           data-gl-glow="201,166,107" data-gl-gx="72%" data-gl-gy="46%"
+           data-gl-mx="0" data-gl-my="0.34" data-gl-ms="0.44">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <div class="eyebrow reveal">Контакт</div>
+          <h1 class="h-xl reveal" style="--d:.05s">Приходите<br><em>за своим следом.</em></h1>
+          <p class="lead reveal" style="--d:.15s">Бутик в Париже, выездные примерки в Москве и ответы на любые вопросы — в течение одного рабочего дня.</p>
+        </div>
+        <div class="gl-space" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + FORM -->
+  <section id="contact" class="sec" data-gl data-gl-mode="dolly"
+           data-gl-x="-0.05" data-gl-y="0.0" data-gl-s="0.50" data-gl-ry="-0.32"
+           data-gl-glow="201,166,107" data-gl-gx="28%" data-gl-gy="46%"
+           data-gl-mx="0" data-gl-my="0.34" data-gl-ms="0.44">
+    <div class="wrap">
+      <div class="eyebrow reveal">Запись и вопросы</div>
+      <h2 class="h-lg reveal" style="--d:.05s;margin-bottom:44px">Напишите нам.</h2>
+      <div class="contact-grid">
+        <div class="c-info reveal" style="--d:.1s">
+          <div class="c-block">
+            <h4>Бутик в Париже</h4>
+            <p>14 Rue des Saints-Pères<br>75007 Paris</p>
+            <small>Метро Saint-Germain-des-Prés, выход к бульвару</small>
+          </div>
+          <div class="c-block">
+            <h4>Часы работы</h4>
+            <p>Вторник — суббота<br>11:00 — 19:00</p>
+            <small>Приватные примерки — по предварительной записи</small>
+          </div>
+          <div class="c-block">
+            <h4>Связь</h4>
+            <a class="line" href="mailto:bonjour@maisonsillage.example">bonjour@maisonsillage.example</a>
+            <a class="line" href="tel:+33145480014" style="display:block;margin-top:6px">+33 1 45 48 00 14</a>
+            <small>Выездные примерки в Москве: четверг — воскресенье, по записи</small>
+          </div>
+        </div>
+
+        <div class="gl-space" aria-hidden="true"></div>
+
+        <form id="contactForm" class="reveal" style="--d:.2s" novalidate>
+          <div class="field">
+            <label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="f-mail">E-mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="f-interest">Что вас интересует</label>
+            <select id="f-interest" name="interest">
+              <option value="fumee">Приватная примерка · Fumée Dorée</option>
+              <option value="rose">Приватная примерка · Rose Cuir</option>
+              <option value="iris">Приватная примерка · Iris de Minuit</option>
+              <option value="set">Набор пробников</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Сообщение</label>
+            <textarea id="f-msg" name="message" rows="3" placeholder="Удобные даты, вопросы, пожелания"></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="pill solid" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            <span class="form-note">Концепт-форма: данные остаются в вашем браузере и никуда не отправляются.</span>
+          </div>
+          <p class="thanks" id="thanks" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="sec" data-gl data-gl-mode="inspect"
+           data-gl-x="-0.15" data-gl-y="0.0" data-gl-s="0.54" data-gl-ry="0.36"
+           data-gl-glow="201,166,107" data-gl-gx="72%" data-gl-gy="46%"
+           data-gl-mx="0" data-gl-my="0.34" data-gl-ms="0.42">
+    <div class="wrap faq-wrap">
+      <div class="faq-head">
+        <div class="eyebrow reveal">Вопросы</div>
+        <h2 class="h-lg reveal" style="--d:.05s">Коротко<br><em>о важном.</em></h2>
+        <p class="small reveal" style="--d:.15s;margin-top:24px">Не нашли ответ? Напишите в форме выше — отвечаем в течение рабочего дня.</p>
+      </div>
+      <div class="gl-space" aria-hidden="true"></div>
+      <div class="faq">
+        <div class="qa reveal" style="--d:.1s">
+          <h5>Сколько длится примерка?</h5>
+          <p>Около 45 минут. Мы наносим три аромата на кожу, даём им раскрыться и обсуждаем, как они ведут себя в течение дня. Запись бесплатная.</p>
+        </div>
+        <div class="qa reveal" style="--d:.18s">
+          <h5>Можно ли заказать доставку?</h5>
+          <p>Да: по Парижу — курьером в день заказа, по Европе и России — службой доставки за 2–5 рабочих дней. Флаконы страхуются на полную стоимость.</p>
+        </div>
+        <div class="qa reveal" style="--d:.26s">
+          <h5>Делаете ли вы индивидуальный аромат?</h5>
+          <p>Один авторский парфюм в год — по частной договорённости. Работа занимает от шести месяцев: от первой пробы до номерного флакона в единственном экземпляре.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div class="f-brand">SILLAGE<small>Maison de parfum · Grasse — Paris</small></div>
+    <div class="f-cols">
+      <div><h6>Коллекция</h6><a href="collection.html#fumee">Fumée Dorée</a><a href="collection.html#rose">Rose Cuir</a><a href="collection.html#iris">Iris de Minuit</a></div>
+      <div><h6>Дом</h6><a href="atelier.html">Ателье</a><a href="contact.html">Контакт</a><a href="contact.html#faq">Вопросы</a></div>
+      <div><h6>Связь</h6><a href="mailto:bonjour@maisonsillage.example">bonjour@maisonsillage.example</a><a href="tel:+33145480014">+33 1 45 48 00 14</a><span>14 Rue des Saints-Pères, Paris</span></div>
+    </div>
+  </div>
+  <div class="f-base"><span>© 2026 Maison Sillage — вымышленный дом, концепт-сайт</span><span>Стекло, жидкость и золото — процедурная графика в браузере</span><span>Париж — Москва</span></div>
+</footer>
+
+<script type="module" src="js/gl.js"></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
