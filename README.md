@@ -3,7 +3,7 @@
 Единый пакет портфолио: моушен-фильмы, промо-сайты, интернет-магазин, лендинг кофейни и сам сайт-портфолио.
 Всё сделано кодом: Canvas/WebGL/SVG/CSS/JS + ffmpeg, без стоковых фото, видео, моделей, шрифтов из CDN и без внешних запросов.
 Все бренды и проекты в «новом» — вымышленные демо-концепты; контакты — учебные (автор: Telegram [@biggesttroll](https://t.me/biggesttroll), `kokpupsik@gmail.com`, GitHub [pipupip](https://github.com/pipupip)).
-Пакет опубликован в личном репозитории: **[Pipupip/ilya-portfolio](https://github.com/Pipupip/ilya-portfolio)** (публичный, ветка `main`).
+Пакет опубликован в личном репозитории: **[Pipupip/ilya-portfolio](https://github.com/Pipupip/ilya-portfolio)** (публичный, ветка `main`). Витрина онлайн (GitHub Pages): **https://pipupip.github.io/ilya-portfolio/**.
 
 ## Структура
 
@@ -59,7 +59,7 @@ python -m http.server 8123 --bind 127.0.0.1
 - В репозиторий попадает только `новое\`, `README.md`, корневой `index.html` (редирект на витрину), `.nojekyll` и `.gitignore`.
 - Не публикуется (см. `.gitignore`): `старое\` (архив с персональными данными и служебными скриптами), `node_modules\`, `frames\`, `prev\`, `sh3\`, `shots\`, `out\check\`, `out\*.png`, `*.wav`, логи.
 - Обновление публикации: `cd D:\portfolio; git add -A; git commit -m "..."; git push`.
-- GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `/ (root)`; корневой `index.html` перенаправит на `новое/сайты/portfolio/index.html`.
+- GitHub Pages включены (Source: `main` / `/ (root)`, `.nojekyll` — статика без Jekyll): **https://pipupip.github.io/ilya-portfolio/** → редирект на `новое/сайты/portfolio/index.html`. Проверено в браузере: 5 сайтов и 3 превью-ролика отдаются (206), NOIR COLA грузит Three.js (`gloff:false`).
 
 ---
 
