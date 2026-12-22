@@ -318,18 +318,18 @@ const isMobile = () => innerWidth < 900;
 
 // anchors in NDC: x = 0 is centre, +x moves the can right; s = scale, yaw = ry, tilt = tz
 const anchorsDesktop = [
-  { x: 0.36, y: 0.00, s: 0.78, tz: 0.04, ry: 0.0 },     // hero — can lives in the right column
-  { x: 0.37, y: 0.00, s: 0.80, tz: 0.10, ry: 0.42 },    // taste (red)
-  { x: 0.37, y: 0.00, s: 0.94, tz: 0.03, ry: 0.0 },     // zero sugar
-  { x: 0.37, y: 0.00, s: 0.98, tz: -0.03, ry: 0.0 },    // cold
+  { x: 0.00, y: -0.135, s: 0.76, tz: 0.05, ry: 0.0 },   // hero — can centred behind the headline
+  { x: 0.40, y: 0.01, s: 0.76, tz: 0.26, ry: 0.5 },     // taste (red)
+  { x: 0.355, y: 0.02, s: 1.02, tz: 0.04, ry: 0.0 },    // zero sugar
+  { x: 0.355, y: 0.02, s: 1.05, tz: -0.05, ry: 0.0 },   // cold
   { x: 0.00, y: -2.60, s: 0.85, tz: 0.0, ry: 0.0 },     // flavours (can slides away)
 ];
 const anchorsMobile = [
-  { x: 0.00, y: -0.04, s: 0.56, tz: 0.04, ry: 0.0 },
-  { x: 0.00, y: 0.42, s: 0.55, tz: 0.10, ry: 0.42 },
-  { x: 0.00, y: 0.40, s: 0.58, tz: 0.03, ry: 0.0 },
-  { x: 0.00, y: 0.40, s: 0.60, tz: -0.03, ry: 0.0 },
-  { x: 0.00, y: -2.60, s: 0.80, tz: 0.0, ry: 0.0 },
+  { x: 0.00, y: 0.02, s: 0.62, tz: 0.05, ry: 0.0 },
+  { x: 0.00, y: 0.46, s: 0.58, tz: 0.16, ry: 0.5 },
+  { x: 0.00, y: 0.39, s: 0.61, tz: 0.04, ry: 0.0 },
+  { x: 0.00, y: 0.39, s: 0.64, tz: -0.05, ry: 0.0 },
+  { x: 0.00, y: -2.60, s: 0.8, tz: 0.0, ry: 0.0 },
 ];
 let halfH = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * CAM_Z, halfW = halfH * (innerWidth / innerHeight);
 

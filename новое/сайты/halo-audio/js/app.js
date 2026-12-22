@@ -450,14 +450,10 @@ function frame(now) {
   const tf = FIN[state.finish].col;
   COLOR_KEYS.forEach(k => { C[k].lerp(tf[k], kf); });
 
-  // place + rotate product. Between two chapters the speaker folds down to a
-  // small pivot in the seam of the two sections, spins across to the next side
-  // and opens up again — so it never drags over the copy while you scroll.
-  const travel = Math.sin(Math.PI * kk);
-  const asEff = as * (1 - (rob ? 0.46 : 0.68) * travel);
+  // place + rotate product: pure anchor interpolation between chapters
   const bob = Math.sin(t * 1.05) * 0.035;
   speaker.position.set(ax * halfW + state.mx * 0.10, ay * halfH + bob - state.my * 0.07, 0);
-  speaker.scale.setScalar(asEff);
+  speaker.scale.setScalar(as);
   ringG.rotation.y = yaw;
   ringG.rotation.x = 0.075 + Math.sin(t * 0.62) * 0.016 + state.my * 0.09;
   ringG.rotation.z = Math.sin(t * 0.37) * 0.018;

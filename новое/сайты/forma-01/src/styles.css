@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Locally bundled variable fonts (latin subset, OFL) — no Google Fonts requests at runtime. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('./assets/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #2c2c2c #121212;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-graphite text-bone font-sans antialiased;
+    margin: 0;
+  }
+
+  * {
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: #ff4500;
+    color: #121212;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    border-radius: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1px solid #ff4500;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #121212;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2c2c2c;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3a;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-label text-muted;
+  }
+
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center border border-line px-4 font-mono text-[10px] uppercase tracking-label text-bone transition-colors duration-120 hover:border-bone hover:bg-bone hover:text-graphite disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-orange bg-orange text-graphite hover:border-bone hover:bg-bone;
+  }
+
+  .seg {
+    @apply h-8 flex-1 border border-line font-mono text-[11px] uppercase tracking-technical text-muted transition-colors duration-120 hover:text-bone;
+  }
+
+  .seg-active {
+    @apply border-bone bg-bone text-graphite;
+  }
+
+  .field {
+    @apply h-10 w-full border-0 border-b border-line bg-transparent font-mono text-[12px] text-bone placeholder:text-dim focus:border-bone focus:outline-none;
+  }
+
+  .panel-section {
+    @apply border-b border-line px-5 py-5;
+  }
+
+  .hud-btn {
+    @apply border-b border-transparent px-2 py-1 font-mono text-[10px] uppercase tracking-label text-muted transition-colors duration-120 hover:text-bone;
+  }
+
+  .hud-btn-active {
+    @apply border-orange text-bone;
+  }
+
+  .swatch {
+    @apply relative h-7 w-7 border border-line transition-colors duration-120 hover:border-muted;
+  }
+
+  .swatch-active {
+    @apply border-bone outline outline-1 outline-offset-2 outline-bone;
+  }
+}
+
+/* range — square thumb, hairline track, no fill gradient */
+input[type='range'].rng {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type='range'].rng::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #2c2c2c;
+}
+
+input[type='range'].rng::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 18px;
+  margin-top: -9px;
+  background: #eaeae6;
+  border: 0;
+  border-radius: 0;
+}
+
+input[type='range'].rng:active::-webkit-slider-thumb {
+  background: #ff4500;
+}
+
+input[type='range'].rng::-moz-range-track {
+  height: 1px;
+  background: #2c2c2c;
+}
+
+input[type='range'].rng::-moz-range-thumb {
+  width: 9px;
+  height: 18px;
+  background: #eaeae6;
+  border: 0;
+  border-radius: 0;
+}
+
+input[type='range'].rng:active::-moz-range-thumb {
+  background: #ff4500;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.tick-row {
+  background-image: repeating-linear-gradient(
+    to right,
+    #2c2c2c 0,
+    #2c2c2c 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  height: 5px;
+}
+
+.scanline {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(234, 234, 230, 0.035) 0,
+    rgba(234, 234, 230, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

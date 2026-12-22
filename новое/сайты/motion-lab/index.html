@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTION LAB — портфолио моушен-дизайнера и 3D-артиста</title>
+<meta name="description" content="MOTION LAB — учебный демо-концепт портфолио моушен-дизайнера: процедурная 3D-сцена в браузере, реал-тайм шейдеры, кинетическая типографика. Вымышленная студия, всё нарисовано кодом.">
+<meta property="og:title" content="MOTION LAB — портфолио моушен-дизайнера (демо-концепт)">
+<meta property="og:description" content="Студийный 3D, реал-тайм шейдеры и кинетическая типографика. Учебный концепт: вымышленная студия, процедурная графика в браузере.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="./css/fonts.css">
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.min.js",
+    "three/addons/": "./js/vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="gl-fallback" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="brand" href="#hero">motion<i>lab</i></a>
+  <nav aria-label="Разделы">
+    <a href="#hero" class="active">SHOWREEL</a>
+    <a href="#craft">LIVE 3D</a>
+    <a href="#statement">PHILOSOPHY</a>
+    <a href="#work">WORKS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <a class="pill" href="#contact">Обсудить проект →</a>
+</header>
+
+<div class="side left" aria-hidden="true">MOTION DESIGN · 3D DIRECTION · EST. 2019</div>
+<div class="side right" id="dots" aria-hidden="true">
+  <span class="num" id="secNum">01 / 05</span>
+  <button class="dot on" type="button" data-i="0" aria-label="Showreel"></button>
+  <button class="dot" type="button" data-i="1" aria-label="Live 3D"></button>
+  <button class="dot" type="button" data-i="2" aria-label="Philosophy"></button>
+  <button class="dot" type="button" data-i="3" aria-label="Works"></button>
+  <button class="dot" type="button" data-i="4" aria-label="Contact"></button>
+</div>
+
+<main>
+  <section id="hero" class="s s-hero" data-sec="0">
+    <div class="hero-script-bg" aria-hidden="true">Motion <i>Lab</i></div>
+    <div class="hero-copy">
+      <div class="hero-kicker reveal">3D DIRECTION · MOTION · KINETIC TYPE</div>
+      <h1 class="hero-h">
+        <span class="reveal" style="--d:.05s">MAKE IT</span>
+        <span class="reveal" style="--d:.15s">MOVE HARD</span>
+      </h1>
+      <p class="hero-sub reveal" style="--d:.55s">Студийный 3D, реал-тайм шейдеры и кинетическая типографика.</p>
+      <a class="cta reveal" style="--d:.65s" href="#work">Смотреть работы <span class="arr">→</span></a>
+    </div>
+    <div class="stats reveal" style="--d:.8s">
+      <div class="stat"><b><i>01</i>60+ CASES</b><span>Коммерческий моушен и брендинг</span></div>
+      <div class="stat"><b><i>02</i>REAL-TIME 3D</b><span>Three.js · шейдеры · WebGL</span></div>
+      <div class="stat"><b><i>03</i>EST. 2019</b><span>Студийный подход и арт-дирекшн</span></div>
+    </div>
+    <div class="scroll-hint">SCROLL ↓</div>
+  </section>
+
+  <section id="craft" class="s s-craft" data-sec="1">
+    <div class="craft-copy">
+      <div class="eyebrow reveal">01 — LIVE MOTION ENGINE</div>
+      <h2 class="reveal" style="--d:.05s">FORM YOU<br><span>CAN FEEL.</span></h2>
+      <p class="reveal" style="--d:.15s">Каждый кадр здесь — процедурная сцена в браузере: физический металл, кожа, стекло, студийные софтбоксы, орбитальные световые ленты и частицы. Крути ползунок — меняй кинетику и смотри, как объект меняет походку.</p>
+      <div class="frost reveal" style="--d:.25s">
+        <div class="row"><label for="speed">KINETIC SPEED</label><output id="speedOut">50%</output></div>
+        <input type="range" id="speed" min="0" max="100" value="50" aria-label="Кинетическая скорость">
+        <div class="meta"><span>CALM</span><span><b id="orbitOut">140</b> PARTICLES</span><span>HYPER</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="statement" class="s s-statement" data-sec="2">
+    <div class="marquee" aria-hidden="true"><span>MAKE IT MOVE · KINETIC TYPE · STUDIO 3D · REAL-TIME SHADERS · MAKE IT MOVE · KINETIC TYPE · STUDIO 3D · REAL-TIME SHADERS ·&nbsp;</span></div>
+    <div class="eyebrow on-red reveal">02 — PHILOSOPHY</div>
+    <div class="statement-script reveal">Make it move.</div>
+    <p class="statement-sub reveal" style="--d:.15s">Хороший моушн — это не просто анимация. Это вес, инерция, ритм и пауза. Поймай ритм — и увидишь, как дышит кадр.</p>
+    <div class="statement-tags reveal" style="--d:.3s"><span>3D / C4D</span><span>AFTER EFFECTS</span><span>WEBGL</span><span>ART DIRECTION</span></div>
+  </section>
+
+  <section id="work" class="s s-work" data-sec="3">
+    <div class="work-bg-num" id="workBgNum" aria-hidden="true">01</div>
+    <div class="eyebrow reveal">03 — SELECTED WORKS</div>
+    <div class="work-layout">
+      <div class="work-left">
+        <div class="num-kicker reveal" id="workKicker">№ 01 · BRAND FILM · 3D</div>
+        <h2 class="work-title reveal" id="workTitle" style="--d:.05s">Crimson<i>Obsidian</i></h2>
+        <div class="work-tagline reveal" id="workTagline" style="--d:.1s">«Тёмный металл»</div>
+        <p class="work-desc reveal" id="workDesc" style="--d:.15s">Рекламный ролик для премиальной линейки.</p>
+        <div class="work-meta-price reveal" style="--d:.2s"><b id="workMetric">12 SEC</b><span id="workMetricLabel">MASTER CUT · 4K</span></div>
+        <a class="cta light reveal" href="#contact" style="--d:.25s">Разобрать кейс <span class="arr">→</span></a>
+      </div>
+      <div class="work-center" aria-hidden="true"></div>
+      <div class="work-right reveal" style="--d:.2s">
+        <div class="r-head" id="specHead">SPECIFICATION</div>
+        <div class="spec-row"><span class="k">ROLE</span><span class="v" id="specRole">—</span></div>
+        <div class="spec-row"><span class="k">STACK</span><span class="v" id="specStack">—</span></div>
+        <div class="spec-row"><span class="k">DELIVERY</span><span class="v" id="specDeliver">—</span></div>
+        <div class="spec-row"><span class="k">TIMING</span><span class="v" id="specTiming">—</span></div>
+        <div class="spec-bars" aria-hidden="true">
+          <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="work-switch" role="tablist" aria-label="Кейсы">
+      <button class="case-btn active" type="button" data-case="0" style="--dot:#e51b18">
+        <div><span class="idx">01</span><b>Crimson Obsidian</b><small>BRAND FILM · 3D</small></div>
+        <span class="arrow">→</span>
+      </button>
+      <button class="case-btn" type="button" data-case="1" style="--dot:#d6b06a">
+        <div><span class="idx">02</span><b>Fumée Dorée</b><small>LUXURY PACK · CGI</small></div>
+        <span class="arrow">→</span>
+      </button>
+      <button class="case-btn" type="button" data-case="2" style="--dot:#9aa6ff">
+        <div><span class="idx">03</span><b>Iris de Minuit</b><small>TITLE SEQUENCE · REALTIME</small></div>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="contact" class="s s-contact" data-sec="4">
+    <div class="eyebrow reveal">04 — CONTACT</div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-h reveal">ЕСТЬ<br><em>ПРОЕКТ?</em>
+          <span class="contact-h-script">Let's roll.</span>
+        </h2>
+      </div>
+      <div class="contact-info reveal" style="--d:.15s">
+        <p>Демо-концепт студии: кейсы и цифры вымышлены, а сайт целиком нарисован кодом. По реальным проектам пишите автору — отвечаю в течение рабочего дня.</p>
+        <a class="mail" href="mailto:kokpupsik@gmail.com">kokpupsik@gmail.com</a>
+        <div class="socials">
+          <a href="https://t.me/biggesttroll" target="_blank" rel="noopener">Telegram · @biggesttroll</a>
+          <a href="https://github.com/pipupip" target="_blank" rel="noopener">GitHub · pipupip</a>
+          <a href="mailto:kokpupsik@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span><b>MOTION LAB</b> — учебный демо-концепт: студия и кейсы вымышлены, графика процедурная</span>
+      <span>Three.js · GSAP · WebGL · без стоковых ассетов</span>
+      <span>© 2026</span>
+    </footer>
+  </section>
+</main>
+
+<script src="./js/vendor/gsap/gsap.min.js"></script>
+<script src="./js/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="./js/vendor/lenis.min.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
