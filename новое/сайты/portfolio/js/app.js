@@ -664,32 +664,6 @@
     }, 600);
   }
 
-  /* ================= кастомный курсор ================= */
-  (function cursorInit() {
-    if (!FINE || REDUCED) return;
-    const cur = $('#cur');
-    if (!cur) return;
-    let tx = -100, ty = -100, cx = -100, cy = -100, seen = false, raf = null;
-    function tick() {
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
-      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) raf = requestAnimationFrame(tick);
-      else raf = null;
-    }
-    document.addEventListener('mousemove', e => {
-      tx = e.clientX; ty = e.clientY;
-      if (!seen) { seen = true; cx = tx; cy = ty; cur.classList.add('on'); }
-      const t = e.target;
-      cur.classList.toggle('hover', !!(t && t.closest && t.closest('a,button,video,.work-open')));
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.addEventListener('mousedown', () => cur.classList.add('down'));
-    document.addEventListener('mouseup', () => cur.classList.remove('down'));
-    document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('on'));
-    document.documentElement.addEventListener('mouseenter', () => cur.classList.add('on'));
-  })();
-
   /* ================= прелоадер ================= */
   const preSeen = (() => { try { return sessionStorage.getItem('pf_seen') === '1'; } catch (e) { return false; } })();
   function finishPreloader() {
