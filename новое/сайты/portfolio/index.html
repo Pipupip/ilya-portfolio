@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Илья — Motion &amp; Web · Портфолио</title>
-<meta name="description" content="Портфолио Ильи: моушен-фильмы, 3D-лендинги, промо-сайты, 3D-конфигуратор и интернет-магазин. Три фильма, семь сайтов и ноль стоковых ассетов — всё нарисовано кодом, кадром и характером.">
+<meta name="description" content="Портфолио Ильи: моушен-фильмы и сайты, нарисованные и собранные кодом. Учебные и концептуальные проекты 2024—2026: 3D-лендинги, интернет-магазин, конфигуратор.">
 <meta name="theme-color" content="#E8E4DA">
 <meta property="og:title" content="Илья — Motion &amp; Web · Портфолио">
-<meta property="og:description" content="Моушен, который запоминают: 3 фильма, 7 сайтов, 0 стоковых ассетов.">
+<meta property="og:description" content="Моушен-фильмы и сайты, сделанные вручную и кодом. Учебные и концептуальные проекты.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%231B1A17'/><path d='M22 17h20v4H35v22h7v4H22v-4h7V21h-7z' fill='%23E8E4DA'/><circle cx='45' cy='44' r='4' fill='%23D69A80'/></svg>">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<!-- Прелоадер -->
+<!-- Прелоадер (показывается только при включённых скриптах) -->
 <div class="pre" id="pre" aria-hidden="true">
   <div class="pre-top"><span>ILYA — Motion &amp; Web</span><span>Портфолио · 2026</span></div>
   <div class="pre-mid"><span class="pre-word">ILYA<span>®</span></span></div>
@@ -23,9 +23,6 @@
   </div>
   <div class="pre-bar"><i id="preFill"></i></div>
 </div>
-
-<!-- Кастомный курсор -->
-<div class="cur" id="cur" aria-hidden="true"><i></i></div>
 
 <!-- Шапка -->
 <header class="hdr" id="hdr">
@@ -65,67 +62,33 @@
 <main>
   <!-- Герой -->
   <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-glow"></div>
-      <svg class="hero-star" viewBox="-300 -300 600 600" fill="none">
-        <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
-          <line x1="0" y1="-278" x2="0" y2="278"/>
-          <line x1="0" y1="-278" x2="0" y2="278" transform="rotate(30)"/>
-          <line x1="0" y1="-278" x2="0" y2="278" transform="rotate(60)"/>
-          <line x1="0" y1="-278" x2="0" y2="278" transform="rotate(90)"/>
-          <line x1="0" y1="-278" x2="0" y2="278" transform="rotate(120)"/>
-          <line x1="0" y1="-278" x2="0" y2="278" transform="rotate(150)"/>
-        </g>
-        <circle r="196" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="3 13"/>
-        <circle r="118" stroke="currentColor" stroke-opacity=".32" stroke-width="1.2"/>
-      </svg>
-    </div>
     <div class="hero-in">
-      <p class="hero-eyebrow hero-anim"><span aria-hidden="true"></span>Портфолио · 2024—2026 · Motion &amp; Web</p>
-      <h1 class="hero-h" aria-label="Моушен, который запоминают.">
-        <span class="line"><span>Моушен,</span></span>
-        <span class="line"><span>который</span></span>
-        <span class="line"><span><em>запоминают.</em></span></span>
+      <p class="hero-eyebrow hero-anim"><span aria-hidden="true"></span>Илья · Motion &amp; Web · 2024—2026</p>
+      <h1 class="hero-h" aria-label="Рисую движением. Собираю кодом.">
+        <span class="line"><span>Рисую</span></span>
+        <span class="line"><span>движением.</span></span>
+        <span class="line"><span><em>Собираю кодом.</em></span></span>
       </h1>
       <div class="hero-foot">
-        <p class="hero-lead hero-anim">Я Илья — делаю моушен-графику и сайты, которые выглядят дорого и работают без стоковых ассетов. Каждый кадр, объект и пиксель здесь нарисован кодом или руками — с нуля.</p>
+        <p class="hero-lead hero-anim">Меня зовут Илья. Делаю моушен-фильмы и сайты: придумываю, рисую и собираю всё сам — от раскадровки и сетки до финального файла.</p>
         <div class="hero-cta hero-anim">
           <a class="btn btn-lime" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
           <button class="btn btn-ghost" id="openReel" type="button"><span class="play-ic" aria-hidden="true">▶</span> Шоурил <i>1:39</i></button>
         </div>
       </div>
-      <dl class="hero-stats hero-anim">
-        <div><dd>03</dd><dt>моушен-фильма</dt></div>
-        <div><dd>07</dd><dt>сайтов и лендингов</dt></div>
-        <div><dd>00</dd><dt>стоковых ассетов</dt></div>
-        <div class="hero-stats-note"><dt>Листайте вниз —<br>дальше интереснее</dt></div>
-      </dl>
     </div>
   </section>
-
-  <!-- Бегущая строка -->
-  <div class="ticker-wrap" aria-hidden="true">
-    <div class="ticker">
-      <div class="ticker-track">
-        <div class="ticker-grp">
-          <span>Motion design</span><i>✦</i><span>Web development</span><i>✦</i><span>3D &amp; WebGL</span><i>✦</i><span>E-commerce</span><i>✦</i><span>Ноль стоковых ассетов</span><i>✦</i><span>Смысл в каждом кадре</span><i>✦</i>
-        </div>
-        <div class="ticker-grp">
-          <span>Motion design</span><i>✦</i><span>Web development</span><i>✦</i><span>3D &amp; WebGL</span><i>✦</i><span>E-commerce</span><i>✦</i><span>Ноль стоковых ассетов</span><i>✦</i><span>Смысл в каждом кадре</span><i>✦</i>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Работы -->
   <section class="sec works" id="works">
     <div class="sec-head">
       <div>
-        <p class="eyebrow rv">01 / избранные работы</p>
-        <h2 class="h2 rv">Работы, которые <em>говорят сами</em></h2>
+        <p class="eyebrow rv">01 / работы</p>
+        <h2 class="h2 rv">Фильмы, сайты <em>и магазин</em></h2>
       </div>
-      <p class="sec-note rv">Три моушен-фильма и семь сайтов — от лендинга кофейни до 3D-конфигуратора. Наведите курсор на фильм — он оживёт. Нажмите на карточку, чтобы открыть кейс с деталями.</p>
+      <p class="sec-note rv">Карточка открывает кейс с задачей, решением и кадрами. Наведите на фильм — включится беззвучное превью.</p>
     </div>
+    <p class="works-trust rv"><b>Учебные и концептуальные проекты.</b> Бренды и клиенты придуманы; идеи, дизайн, код и анимация — настоящие.</p>
 
     <div class="filters rv" role="group" aria-label="Фильтр работ">
       <div class="chips" id="filterChips">
@@ -137,7 +100,23 @@
     </div>
 
     <div class="grid" id="grid"></div>
-    <noscript><p class="nojs">Для интерактивной сетки работ нужен JavaScript. Все проекты также лежат рядом в папках «новое/сайты» и «новое/моушен».</p></noscript>
+    <noscript>
+      <div class="nojs">
+        <p class="nojs-lead">Все проекты — учебные и концептуальные работы. Прямые ссылки на них:</p>
+        <ol class="nojs-list">
+          <li><b>01</b><span>ГИЛЬОТИНА — моушен-фильм, 0:40</span><a href="../../моушен/guillotine/out/guillotine_neon_v3.mp4">смотреть ↗</a></li>
+          <li><b>02</b><span>ВОДА, КОТОРАЯ НЕ ТОНЕТ — моушен-фильм, 0:52</span><a href="../../моушен/water/out/puppet_water_2d.mp4">смотреть ↗</a></li>
+          <li><b>03</b><span>LOGO MOTION LAB — анимация логотипа, 0:07</span><a href="../../моушен/logo/out/logo_motion_lab.mp4">смотреть ↗</a></li>
+          <li><b>04</b><span>NOIR COLA — промо-сайт с 3D-банкой</span><a href="../noir-cola/index.html">открыть ↗</a></li>
+          <li><b>05</b><span>MAISON SILLAGE — многостраничный сайт</span><a href="../maison-sillage/index.html">открыть ↗</a></li>
+          <li><b>06</b><span>HALO AUDIO — промо-сайт с WebGL-объектом</span><a href="../halo-audio/index.html">открыть ↗</a></li>
+          <li><b>07</b><span>АБАЖУР — интернет-магазин света</span><a href="../abazhur/index.html">открыть ↗</a></li>
+          <li><b>08</b><span>FORMA / 01 — 3D-конфигуратор</span><a href="../forma-01/index.html">открыть ↗</a></li>
+          <li><b>09</b><span>MOTION LAB — сайт моушен-студии</span><a href="../motion-lab/index.html">открыть ↗</a></li>
+          <li><b>10</b><span>ПАР — лендинг кофейни</span><a href="../par/index.html">открыть ↗</a></li>
+        </ol>
+      </div>
+    </noscript>
   </section>
 
   <!-- Что делаю -->
@@ -145,43 +124,36 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">02 / что я делаю</p>
-        <h2 class="h2 rv">Полный цикл: <em>от идеи до продакшена</em></h2>
+        <h2 class="h2 rv">Придумываю, рисую, <em>собираю</em></h2>
       </div>
-      <p class="sec-note rv">Один человек на всех этапах — поэтому замысел не теряется по дороге к финальному файлу или сайту.</p>
+      <p class="sec-note rv">Один человек на всех этапах — от первой идеи до финального файла или сайта. Поэтому замысел не теряется по дороге.</p>
     </div>
     <div class="servs">
       <article class="serv rv">
-        <div class="serv-top"><span class="serv-n">01</span><span class="serv-arr" aria-hidden="true">↗</span></div>
-        <h3>Моушен-дизайн</h3>
-        <p>Короткометражные ролики, анимация логотипов и кинетическая типографика. Раскадровка, ритм, звук и кадр, который хочется поставить на паузу.</p>
-        <ul class="chips-mini"><li>Storyboard</li><li>2D-анимация</li><li>Типографика</li><li>Sound</li><li>Пост-продакшен</li></ul>
+        <span class="serv-n">01</span>
+        <h3>Моушен-<em>дизайн</em></h3>
+        <div class="serv-body">
+          <p>Короткие ролики, анимация логотипов и кинетическая типографика. Раскадровка, ритм, звук и кадр, который хочется поставить на паузу.</p>
+          <ul class="chips-mini"><li>Storyboard</li><li>2D-анимация</li><li>Типографика</li><li>Sound</li><li>Пост-продакшен</li></ul>
+        </div>
       </article>
       <article class="serv rv" style="--d:.08s">
-        <div class="serv-top"><span class="serv-n">02</span><span class="serv-arr" aria-hidden="true">↗</span></div>
-        <h3>Веб-разработка</h3>
-        <p>Промо-лендинги, многостраничные сайты, интернет-магазины и интерактивные 3D-сцены на Three.js. Без тяжёлых конструкторов и шаблонов.</p>
-        <ul class="chips-mini"><li>HTML / CSS</li><li>JavaScript</li><li>Three.js / WebGL</li><li>E-commerce</li><li>Адаптив</li></ul>
+        <span class="serv-n">02</span>
+        <h3>Веб-<em>разработка</em></h3>
+        <div class="serv-body">
+          <p>Промо-лендинги, многостраничные сайты, интернет-магазины и интерактивные 3D-сцены на Three.js. Без конструкторов и готовых шаблонов.</p>
+          <ul class="chips-mini"><li>HTML / CSS</li><li>JavaScript</li><li>Three.js / WebGL</li><li>E-commerce</li><li>Адаптив</li></ul>
+        </div>
       </article>
       <article class="serv rv" style="--d:.16s">
-        <div class="serv-top"><span class="serv-n">03</span><span class="serv-arr" aria-hidden="true">↗</span></div>
-        <h3>Дизайн и арт-дирекшн</h3>
-        <p>Айдентика, сетки, цвет и микровзаимодействия. Сначала придумываю характер проекта, потом — как он выглядит и звучит.</p>
-        <ul class="chips-mini"><li>Концепция</li><li>Арт-дирекшн</li><li>UI-дизайн</li><li>Прототипы</li><li>Дизайн-системы</li></ul>
+        <span class="serv-n">03</span>
+        <h3>Дизайн и <em>арт-дирекшн</em></h3>
+        <div class="serv-body">
+          <p>Айдентика, сетки, цвет и микровзаимодействия. Сначала придумываю характер проекта, потом — как он выглядит и звучит.</p>
+          <ul class="chips-mini"><li>Концепция</li><li>Арт-дирекшн</li><li>UI-дизайн</li><li>Прототипы</li><li>Дизайн-системы</li></ul>
+        </div>
       </article>
     </div>
-  </section>
-
-  <!-- Манифест и цифры -->
-  <section class="sec manifest" aria-label="Принцип и цифры">
-    <p class="eyebrow rv">принцип</p>
-    <p class="manifest-big rv">Ноль стоковых ассетов.<br><em>Всё нарисовано кодом, кадром и характером.</em></p>
-    <p class="manifest-note rv">Я не собираю сайты из готовых блоков и не ищу картинки на стоках: банка колы, флакон духов, 3D-конфигуратор, чашка кофе и пластилиновый узник — всё создано с нуля.</p>
-    <dl class="stats">
-      <div class="rv"><dd>3</dd><dt>моушен-фильма: пластилин, неон и типографика</dt></div>
-      <div class="rv" style="--d:.06s"><dd>7</dd><dt>сайтов: от лендинга кофейни до 3D-конфигуратора</dt></div>
-      <div class="rv" style="--d:.12s"><dd>0</dd><dt>стоковых фото, видео и иконок</dt></div>
-      <div class="rv" style="--d:.18s"><dd>100%</dd><dt>кода, который можно открыть в браузере</dt></div>
-    </dl>
   </section>
 
   <!-- Процесс -->
@@ -189,34 +161,30 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">03 / процесс</p>
-        <h2 class="h2 rv">Как рождается <em>работа</em></h2>
+        <h2 class="h2 rv">Как идёт <em>работа</em></h2>
       </div>
-      <p class="sec-note rv">Четыре шага, которые проходят и сорокасекундный фильм, и интернет-магазин. Без лишних созвонов — по делу.</p>
+      <p class="sec-note rv">Четыре этапа — и для сорокасекундного фильма, и для интернет-магазина. Без лишних созвонов, по делу.</p>
     </div>
     <ol class="steps">
       <li class="step rv">
         <span class="step-n">01</span>
         <h3>Бриф и идея</h3>
-        <p>Разбираюсь в задаче, аудитории и настроении. Ищу угол, ради которого проект запомнят.</p>
-        <span class="step-out">референсы · концепция · тон</span>
+        <p>Разбираюсь в задаче и аудитории, ищу угол, ради которого проект запомнят.</p>
       </li>
-      <li class="step rv" style="--d:.07s">
+      <li class="step rv">
         <span class="step-n">02</span>
         <h3>Сториборд и прототип</h3>
-        <p>Раскадровка для моушена или сетка и прототип для сайта. Проверяем ритм до продакшена.</p>
-        <span class="step-out">раскадровка · вайрфреймы · аниматик</span>
+        <p>Раскадровка для фильма или сетка и прототип для сайта: ритм проверяем до основной работы.</p>
       </li>
-      <li class="step rv" style="--d:.14s">
+      <li class="step rv">
         <span class="step-n">03</span>
         <h3>Производство</h3>
-        <p>Рисую, моделирую, программирую и анимирую. Всё в одном цикле: кадр, код, звук.</p>
-        <span class="step-out">2D · 3D / WebGL · вёрстка · интерактив</span>
+        <p>Рисую, моделирую, программирую и анимирую: кадр, код и звук в одном цикле.</p>
       </li>
-      <li class="step rv" style="--d:.21s">
+      <li class="step rv">
         <span class="step-n">04</span>
         <h3>Финал и запуск</h3>
-        <p>Собираю финальный файл или выкатываю сайт: проверяю мобильные, скорость, доступность и reduced-motion.</p>
-        <span class="step-out">MP4 · продакшен-сборка · QA</span>
+        <p>Собираю файл или выкатываю сайт: проверяю на телефонах скорость загрузки и доступность.</p>
       </li>
     </ol>
   </section>
@@ -226,7 +194,8 @@
 <footer class="ftr" id="contact">
   <div class="ftr-top">
     <p class="eyebrow rv">04 / контакт</p>
-    <h2 class="ftr-h rv">Давайте сделаем<br><em>что-то заметное.</em></h2>
+    <h2 class="ftr-h rv">Есть задача?<br><em>Напишите.</em></h2>
+    <p class="ftr-note rv">Пишите на почту или в Telegram — как удобнее. Отвечу лично и скажу, с чего начать.</p>
     <div class="ftr-row">
       <div class="ftr-mail-wrap rv">
         <a class="ftr-mail" href="mailto:kokpupsik@gmail.com">kokpupsik@gmail.com <span aria-hidden="true">↗</span></a>
@@ -235,13 +204,12 @@
       <div class="ftr-links rv">
         <a href="https://t.me/biggesttroll" target="_blank" rel="noopener"><i>Telegram</i><b>@biggesttroll ↗</b></a>
         <a href="https://github.com/pipupip" target="_blank" rel="noopener"><i>GitHub</i><b>pipupip ↗</b></a>
-        <a href="https://t.me/biggesttroll" target="_blank" rel="noopener"><i>Быстрее всего</i><b>Написать в Telegram ↗</b></a>
       </div>
     </div>
   </div>
   <div class="ftr-bot">
     <span>© 2026 Илья · Motion &amp; Web</span>
-    <span class="ftr-disc">Портфолио-концепт: все проекты и бренды вымышлены, контакты в демо-работах — учебные, контакты автора — настоящие.</span>
+    <span class="ftr-disc">Учебный концепт-портфолио: все проекты и бренды придуманы, контакты в демо-работах — учебные. Контакты автора выше — настоящие.</span>
     <a class="to-top" href="#top">Наверх ↑</a>
   </div>
 </footer>
@@ -277,7 +245,7 @@
       <button id="reelReplay" type="button" hidden>Ещё раз ↺</button>
     </div>
     <div class="reel-list" id="reelList" aria-label="Фильмы в шоуриле"></div>
-    <p class="reel-note">Шоурил проигрывает три фильма подряд: «Гильотина» → «Вода, которая не тонет» → «Logo Motion Lab». Файлы открываются из папки «новое/моушен».</p>
+    <p class="reel-note">Три учебных фильма подряд: «Гильотина» → «Вода, которая не тонет» → «Logo Motion Lab». Звук включается кнопкой в плеере.</p>
   </div>
 </div>
 

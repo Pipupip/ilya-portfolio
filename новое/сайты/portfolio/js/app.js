@@ -93,7 +93,7 @@
       cardTags: ['Сайт', 'Three.js', '3D'],
       media: { kind: 'img', card: 'assets/noir-hero.jpg', main: 'assets/noir-hero.jpg', alt: 'Первый экран Noir Cola: 3D-банка на чёрном фоне и красная подпись' },
       link: { href: '../noir-cola/index.html', label: 'Открыть сайт' },
-      linkNote: 'Демо-концепт · откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд вымышлен · откроется в новой вкладке',
       credits: [['Роль', 'Арт-дирекшн, 3D, фронтенд'], ['Стек', 'Three.js, WebGL, Vanilla JS, CSS'], ['Формат', 'Одностраничный промо-лендинг'], ['Год', '2026']],
       gallery: [
         { src: 'assets/noir-taste.jpg', cap: 'Глава «Taste»: красный экран и рукописный заголовок' },
@@ -113,7 +113,7 @@
       cardTags: ['Сайт', 'WebGL', 'Парфюмерия'],
       media: { kind: 'img', card: 'assets/sillage-hero.jpg', main: 'assets/sillage-hero.jpg', alt: 'Главная Maison Sillage: янтарный флакон духов на тёмном фоне с золотым шлейфом' },
       link: { href: '../maison-sillage/index.html', label: 'Открыть сайт' },
-      linkNote: 'Демо-концепт · откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд вымышлен · откроется в новой вкладке',
       credits: [['Роль', 'Арт-дирекшн, 3D, вёрстка, копирайт'], ['Стек', 'Three.js, WebGL, Vanilla JS, CSS'], ['Формат', '4 страницы: коллекция, ателье, контакты'], ['Год', '2026']],
       gallery: [
         { src: 'assets/sillage-essences.jpg', cap: 'Коллекция: три следа, один почерк' },
@@ -133,7 +133,7 @@
       cardTags: ['Сайт', 'Three.js', '3D'],
       media: { kind: 'img', card: 'assets/halo-hero.jpg', main: 'assets/halo-hero.jpg', alt: 'Первый экран Halo Audio: круглая колонка с янтарным световым кольцом' },
       link: { href: '../halo-audio/index.html', label: 'Открыть сайт' },
-      linkNote: 'Демо-концепт · откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд вымышлен · откроется в новой вкладке',
       credits: [['Роль', 'Арт-дирекшн, 3D, фронтенд'], ['Стек', 'Three.js, WebGL, Vanilla JS, CSS'], ['Формат', 'Одностраничный промо-лендинг, 6 глав'], ['Год', '2026']],
       gallery: [
         { src: 'assets/halo-design.jpg', cap: 'Design: «Sound, cast in a circle»' },
@@ -153,7 +153,7 @@
       cardTags: ['Магазин', 'E-commerce', 'JavaScript'],
       media: { kind: 'img', card: 'assets/abazhur-hero.jpg', main: 'assets/abazhur-hero.jpg', alt: 'Главная магазина Абажур: жёлтый экран и синий подвес с тёплым свечением' },
       link: { href: '../abazhur/index.html', label: 'Открыть магазин' },
-      linkNote: 'Демо-концепт · оплата не проводится, откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд вымышлен, оплата не проводится · откроется в новой вкладке',
       credits: [['Роль', 'Дизайн, иллюстрации, фронтенд, логика магазина'], ['Стек', 'Vanilla JS, SVG, CSS, localStorage'], ['Формат', 'SPA-витрина: каталог, корзина, чекаут'], ['Год', '2026']],
       gallery: [
         { src: 'assets/abazhur-grid.jpg', cap: 'Каталог: 12 предметов с процедурными SVG-иллюстрациями' },
@@ -173,7 +173,7 @@
       cardTags: ['Сайт', 'React', 'Three.js', 'Конфигуратор'],
       media: { kind: 'img', card: 'assets/forma-hero.jpg', main: 'assets/forma-hero.jpg', alt: 'FORMA / 01: 3D-конфигуратор модульного устройства с панелью параметров и сметой' },
       link: { href: '../forma-01/index.html', label: 'Открыть конфигуратор' },
-      linkNote: 'Демо-концепт · бренд и цены вымышлены, заказы не отправляются, откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд и цены вымышлены, заказы не отправляются · откроется в новой вкладке',
       credits: [['Роль', 'Адаптация, 3D-сцена, демо-движок цен, вёрстка'], ['Стек', 'React 18, Three.js r169, GSAP, Tailwind, localStorage'], ['Формат', 'Одностраничный 3D-конфигуратор + техническое досье'], ['Год', '2026']],
       gallery: [
         { src: 'assets/forma-hero.jpg', cap: 'Конфигуратор: 3D-модель, параметры и смета в одном экране' },
@@ -193,12 +193,12 @@
       cardTags: ['Сайт', 'Three.js', 'GSAP', 'Motion'],
       media: { kind: 'img', card: 'assets/motionlab-hero.jpg', main: 'assets/motionlab-hero.jpg', alt: 'Первый экран MOTION LAB: 3D-камера в красном свете и крупный заголовок MAKE IT MOVE HARD' },
       link: { href: '../motion-lab/index.html', label: 'Открыть сайт' },
-      linkNote: 'Демо-концепт · студия и кейсы вымышлены, откроется в новой вкладке',
+      linkNote: 'Учебный концепт · студия и кейсы вымышлены · откроется в новой вкладке',
       credits: [['Роль', 'Адаптация, 3D-сцена, анимация, сборка без CDN'], ['Стек', 'Three.js r169, GSAP + ScrollTrigger, Lenis, Vanilla JS'], ['Формат', 'Одностраничный сайт-портфолио, 5 секций'], ['Год', '2026']],
       gallery: [
         { src: 'assets/motionlab-craft.jpg', cap: 'Live 3D: камера переезжает вправо, ползунок меняет кинетику' },
         { src: 'assets/motionlab-work.jpg', cap: 'Works: переключатель кейсов меняет палитру и свет сцены' },
-        { src: 'assets/motionlab-contact.jpg', cap: 'Contact: «Let\'s roll» и честная пометка о демо-концепте' }
+        { src: 'assets/motionlab-contact.jpg', cap: 'Contact: «Let\'s roll» и пометка об учебном концепте' }
       ]
     },
     {
@@ -213,7 +213,7 @@
       cardTags: ['Лендинг', 'Кофейня', 'Vanilla JS'],
       media: { kind: 'img', card: 'assets/par-hero.jpg', main: 'assets/par-hero.jpg', alt: 'Первый экран лендинга ПАР: чашка кофе с латте-артом на тёмной карточке и крупный заголовок' },
       link: { href: '../par/index.html', label: 'Открыть сайт' },
-      linkNote: 'Демо-концепт · откроется в новой вкладке',
+      linkNote: 'Учебный концепт · бренд вымышлен · откроется в новой вкладке',
       credits: [['Роль', 'Дизайн, иллюстрации, вёрстка, JS'], ['Стек', 'HTML, CSS, Vanilla JS, SVG'], ['Формат', 'Одностраничный лендинг кофейни'], ['Год', '2026']],
       gallery: [
         { src: 'assets/par-menu.jpg', cap: 'Меню: вкладки «Кофе», «Не кофе», «Завтраки», «Сладкое»' },
@@ -245,7 +245,7 @@
       : '<img class="work-shot" src="' + w.media.card + '" alt="' + esc(w.media.alt) + '" width="1280" height="800" loading="lazy">' +
         '<span class="work-num" aria-hidden="true">' + w.num + '</span>' +
         '<span class="work-view" aria-hidden="true">открыть кейс ↗</span>';
-    const tags = w.cardTags.map(t => '<li>' + esc(t) + '</li>').join('');
+    const tags = '<li class="work-kind">учебный проект</li>' + w.cardTags.map(t => '<li>' + esc(t) + '</li>').join('');
     const info = '<div class="work-info">' +
       '<div class="work-top"><h3>' + esc(w.title) + '</h3><span class="work-year">' + w.year + ' · ' + esc(w.type) + '</span></div>' +
       '<p class="work-sub">' + esc(w.blurb) + '</p>' +
@@ -332,9 +332,14 @@
       '<div class="case-nav"><button type="button" data-case-prev aria-label="Предыдущий кейс">←</button><button type="button" data-case-next aria-label="Следующий кейс">→</button></div>' +
       '</div>';
 
-    const head = '<div class="case-meta"><b>' + w.num + ' / ' + pad2(WORKS.length) + '</b><span>' + esc(w.type) + '</span><span>' + w.year + '</span><span>' + esc(w.metaExtra) + '</span></div>' +
+    const trust = isFilm
+      ? 'Учебная работа: самостоятельный короткометражный опыт — идея, графика, анимация и звук сделаны мной.'
+      : 'Учебный концепт: бренд вымышлен. Работа сделана как самостоятельная — чтобы показать идею, дизайн и качество исполнения.';
+
+    const head = '<div class="case-meta"><b>' + w.num + ' / ' + pad2(WORKS.length) + '</b><span>' + esc(w.type) + '</span><span>' + w.year + '</span><span>' + esc(w.metaExtra) + '</span><span class="case-kind">учебный проект</span></div>' +
       '<h2 class="case-title" id="caseTitle">' + w.titleHtml + '</h2>' +
-      '<p class="case-sub">' + esc(w.sub) + '</p>';
+      '<p class="case-sub">' + esc(w.sub) + '</p>' +
+      '<p class="case-trust">' + trust + '</p>';
 
     let visual = '';
     if (isFilm) {
